@@ -28,7 +28,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 SKIP_CODE = 10
-PLIST = Path.home() / "Library" / "LaunchAgents" / "com.model-management.collect.plist"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import labels as launchd_labels  # noqa: E402
+
+# 读的是「这台机器上装的那个」：换过 label 之后 plist 文件名跟着变，写死就永远读空。
+PLIST = launchd_labels.plist_path("collect")
 TIERS = ("daily", "slow", "hourly")
 TIER_NAMES = {"daily": "每日", "slow": "慢变", "hourly": "小时"}
 # 从「上一轮开始」算间隔，不是从结束算：一轮跑 60~110 秒，

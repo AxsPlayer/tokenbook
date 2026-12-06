@@ -60,7 +60,8 @@ SKIP_PREFIXES = ("com.apple.", "application.", "com.openssh.")
 # 本工作台自己的任务前缀。这是产品身份，不是谁的私有信息：
 # 任何一台跑着这个工作台的机器，采集/服务/驱动的 label 都长这样。
 SELF_PREFIX = schedule_meta.SELF_PREFIX
-PROJECT_PREFIXES = (SELF_PREFIX.rstrip("."),)
+SELF_PREFIXES = schedule_meta.SELF_PREFIXES
+PROJECT_PREFIXES = tuple(p.rstrip(".") for p in SELF_PREFIXES)
 # 第三方软件那一组的键（与 schedule_meta 内置项目同名）。这一块在页面上是整块收起的，
 # 所以它的「已停用」不按个人任务那样藏起来，否则脚注里的数量和点开后看到的不一致。
 VENDOR_PROJECT = "vendor"
@@ -628,7 +629,7 @@ def _module_of(label: str, kind: str, args=None) -> str:
     explicit = meta().module_key_for(label)
     if explicit:
         return explicit
-    if label.startswith(SELF_PREFIX):
+    if label.startswith(SELF_PREFIXES):
         return "workbench.runtime" if kind == "service" else "workbench.collect"
     if "Updater" in label:
         return "vendor.update"

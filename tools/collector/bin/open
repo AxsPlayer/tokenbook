@@ -12,7 +12,7 @@ set -u
 
 REAL_OPEN=/usr/bin/open
 BROWSER_RE='chrome|chromium|safari|edge|firefox|arc|brave|opera|vivaldi'
-LOG_DIR="$HOME/Library/Logs/model-management"
+LOG_DIR="$HOME/Library/Logs/tokenbook"
 LOG="$LOG_DIR/open-shim.log"
 
 app=""

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 加载 Tokenbook 常驻服务（com.model-management.serve）。
+# 加载 Tokenbook 常驻服务（label 见 tools/labels.py，当前是 com.tokenbook.serve）。
 #
 # 为什么需要你手动跑一次：launchd 的 bootstrap 必须从用户自己的 GUI 会话
 # 发起。由其他进程（含自动化会话）调用会报 `Bootstrap failed: 5:
@@ -7,15 +7,17 @@
 # 加载过一次之后，登录时 launchd 会自动带上它，以后不用再跑。
 set -u
 
-PLIST="$HOME/Library/LaunchAgents/com.model-management.serve.plist"
-LABEL="com.model-management.serve"
 UID_NUM="$(id -u)"
 PORT=8770
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+# label 只从 tools/labels.py 取。已经装着旧名字的机器，这里拿到的就是旧名字，
+# 卸载/重载才不会在两个名字之间来回打架。
+LABEL="$(/usr/bin/python3 "$REPO/tools/labels.py" serve)"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 
 if [ ! -f "$PLIST" ]; then
   echo "找不到 plist：$PLIST" >&2
-  echo "请先把 tools/launchd/com.model-management.serve.example.plist 里的 /PATH/TO/model-management 和 /Users/YOU 换成你的路径，写到上面这个位置，然后再跑本脚本。说明见 README「启动」。" >&2
+  echo "请先把 tools/launchd/$LABEL.example.plist 里的 /PATH/TO/model-management 和 /Users/YOU 换成你的路径，写到上面这个位置，然后再跑本脚本。说明见 docs/operations.md。" >&2
   exit 1
 fi
 if ! plutil -lint "$PLIST" >/dev/null; then
@@ -101,6 +103,6 @@ elif [ "$CODE" = "200" ]; then
   echo "原因见上面的 bootstrap / load 报错。下次登录会由 launchd 自动带起，"
   echo "想立刻重试：launchctl bootstrap gui/$(id -u) \"$PLIST\""
 else
-  echo "服务未就绪，日志在 ~/Library/Logs/model-management/server.log" >&2
+  echo "服务未就绪，日志在 $(/usr/bin/python3 "$REPO/tools/labels.py" --log-dir)/server.log" >&2
   exit 1
 fi

@@ -5,16 +5,19 @@
 #   ./tools/collector/install_launchagent.sh --at 14:30       # 换钟点重装
 #   ./tools/collector/install_launchagent.sh --uninstall
 #
-# 安装过程只写 ~/Library/LaunchAgents 和 ~/Library/Logs/model-management，
+# 安装过程只写 ~/Library/LaunchAgents 和 ~/Library/Logs/tokenbook，
 # 不会改动仓库里的采集配置。任务本身通过 /bin/bash 启动（需要给 /bin/bash
 # 开「完全磁盘访问权限」，否则 launchd 读不了 ~/Documents 下的仓库）。
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-LABEL="com.model-management.collect"
+# label 只在 tools/labels.py 里定义；安装一律装新名字。
+LABELS_PY="$REPO/tools/labels.py"
+LABEL="$(/usr/bin/python3 "$LABELS_PY" collect --new)"
 TARGET="$HOME/Library/LaunchAgents/$LABEL.plist"
-LOG_DIR="$HOME/Library/Logs/model-management"
+LOG_DIR="$(/usr/bin/python3 "$LABELS_PY" --log-dir)"
+. "$HERE/retire_legacy_label.sh"
 EXAMPLE="$HERE/launchd/$LABEL.example.plist"
 UID_NUM="$(id -u)"
 AT=""
@@ -69,6 +72,7 @@ PY
 
   # bootout 之后 bootstrap 有可能被 GUI 域权限拦住（会话里跑常见）。
   # 那样会把正在运行的任务卸掉却装不回来——必须回退，否则第二天到点静默不跑。
+  retire_legacy_label collect
   launchctl bootout "gui/$UID_NUM/$LABEL" 2>/dev/null || true
   if ! launchctl bootstrap "gui/$UID_NUM" "$TARGET" 2>/dev/null; then
     echo "bootstrap 未成功，回退 launchctl load -w" >&2
@@ -87,8 +91,12 @@ PY
 }
 
 uninstall_agent() {
-  launchctl bootout "gui/$UID_NUM/$LABEL" 2>/dev/null || true
-  rm -f "$TARGET"
+  local legacy
+  legacy="$(/usr/bin/python3 "$LABELS_PY" collect --legacy)"
+  for label in "$LABEL" "$legacy"; do
+    launchctl bootout "gui/$UID_NUM/$label" 2>/dev/null || true
+    rm -f "$HOME/Library/LaunchAgents/$label.plist"
+  done
   echo "已卸载：$TARGET（日志保留在 $LOG_DIR）"
 }
 

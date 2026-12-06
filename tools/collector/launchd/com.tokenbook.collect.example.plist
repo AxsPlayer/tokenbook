@@ -8,7 +8,7 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.model-management.collect</string>
+  <string>com.tokenbook.collect</string>
 
   <key>ProgramArguments</key>
   <array>
@@ -42,8 +42,8 @@
   <true/>
 
   <key>StandardOutPath</key>
-  <string>/Users/YOU/Library/Logs/model-management/collector.log</string>
+  <string>/Users/YOU/Library/Logs/tokenbook/collector.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/YOU/Library/Logs/model-management/collector.log</string>
+  <string>/Users/YOU/Library/Logs/tokenbook/collector.log</string>
 </dict>
 </plist>

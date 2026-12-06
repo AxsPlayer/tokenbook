@@ -110,7 +110,7 @@
 {
   "schema": "tokenbook-schedule/v1",
   "prefixes": ["com.yourco."],
-  "serve_label": "com.model-management.serve",
+  "serve_label": "com.tokenbook.serve",
   "projects": [
     { "key": "app", "label": "我的产品", "note": "一句话说这是干什么的" },
     { "key": "upkeep", "label": "本机维护", "note": "机器自己的事", "machine": true }

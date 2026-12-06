@@ -12,7 +12,7 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.model-management.cuadriver</string>
+  <string>com.tokenbook.cuadriver</string>
 
   <key>ProgramArguments</key>
   <array>
@@ -48,8 +48,8 @@
   <string>Interactive</string>
 
   <key>StandardOutPath</key>
-  <string>/Users/YOU/Library/Logs/model-management/cuadriver.log</string>
+  <string>/Users/YOU/Library/Logs/tokenbook/cuadriver.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/YOU/Library/Logs/model-management/cuadriver.log</string>
+  <string>/Users/YOU/Library/Logs/tokenbook/cuadriver.log</string>
 </dict>
 </plist>

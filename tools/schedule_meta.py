@@ -20,7 +20,7 @@
     {
       "schema": "tokenbook-schedule/v1",
       "prefixes": ["com.yourco."],              # 你自己的任务前缀
-      "serve_label": "com.model-management.serve",
+      "serve_label": "com.tokenbook.serve",
       "projects": [{"key": "app", "label": "我的产品", "note": "一句话"}],
       "modules":  [{"key": "app.etl", "project": "app", "label": "数据同步", "note": "..."}],
       "repos":    {"app": {"path": "~/code/app", "title": "我的产品"}},
@@ -44,11 +44,16 @@ import json
 import os
 from pathlib import Path
 
+import labels as launchd_labels
+
 SCHEMA = "tokenbook-schedule/v1"
 FILE_NAME = "schedule-meta.json"
 
 # 本工作台自己的任务前缀：这是产品身份，不是谁的私有信息。
-SELF_PREFIX = "com.model-management."
+# 新名字与改名前装好的旧名字都要认——列表里出现一个「com.model-management.x」
+# 却被判成别人的任务，是最难查的那种错。
+SELF_PREFIX = launchd_labels.SELF_PREFIX
+SELF_PREFIXES = launchd_labels.SELF_PREFIXES
 
 # 内置项目与子模块：对任何一台装着这个工作台的机器都成立。
 # 顺序即展示顺序；用户配置里的同名 key 会覆盖这里的 label / note。
@@ -72,13 +77,27 @@ BUILTIN_MODULES = (
 )
 
 # 本工作台自己的任务名。产品内部的名字，跟使用者是谁无关。
+# 新旧 label 各登记一份：机器上还装着旧名字的，页面照样显示中文名而不是裸 label。
 BUILTIN_JOB_NAMES = {
-    "com.model-management.collect": "额度账单全量（含桌面 App）",
-    "com.model-management.collect-hourly": "网页与 CLI 额度",
-    "com.model-management.collect-slow": "账单与订阅到期",
-    "com.model-management.serve": "工作台服务（当前页面）",
-    "com.model-management.cuadriver": "浏览器驱动服务",
+    f"{launchd_labels.LABEL_PREFIX}.{kind}": name
+    for kind, name in (
+        ("collect", "额度账单全量（含桌面 App）"),
+        ("collect-hourly", "网页与 CLI 额度"),
+        ("collect-slow", "账单与订阅到期"),
+        ("serve", "工作台服务（当前页面）"),
+        ("cuadriver", "浏览器驱动服务"),
+    )
 }
+BUILTIN_JOB_NAMES.update({
+    f"{launchd_labels.LEGACY_PREFIX}.{kind}": name
+    for kind, name in (
+        ("collect", "额度账单全量（含桌面 App）"),
+        ("collect-hourly", "网页与 CLI 额度"),
+        ("collect-slow", "账单与订阅到期"),
+        ("serve", "工作台服务（当前页面）"),
+        ("cuadriver", "浏览器驱动服务"),
+    )
+})
 
 
 def config_path() -> Path:
@@ -134,7 +153,7 @@ class ScheduleMeta:
         self.error = error
         self.schema = _clean_text(data.get("schema")) or SCHEMA
         self.prefixes = tuple(p for p in (_clean_text(x) for x in _as_list(data.get("prefixes"))) if p)
-        self.serve_label = _clean_text(data.get("serve_label")) or "com.model-management.serve"
+        self.serve_label = _clean_text(data.get("serve_label")) or launchd_labels.label("serve")
         self.repo_titles = {
             str(k): _clean_text(v) for k, v in (data.get("repo_titles") or {}).items()
         } if isinstance(data.get("repo_titles"), dict) else {}
@@ -304,7 +323,7 @@ def template(jobs: list[dict]) -> dict:
     return {
         "schema": SCHEMA,
         "prefixes": [],
-        "serve_label": "com.model-management.serve",
+        "serve_label": "com.tokenbook.serve",
         "projects": [dict(p) for p in BUILTIN_PROJECTS],
         "modules": [dict(m) for m in BUILTIN_MODULES],
         "repos": {},

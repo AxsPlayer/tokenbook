@@ -21,6 +21,11 @@ cp "$REAL/tools/collector/should_run.py" "$SANDBOX/tools/collector/" || {
   echo "无法复制 should_run.py（REAL=$REAL）" >&2
   exit 1
 }
+# should_run.py 要从 tools/ 导入 labels（label 与 plist 路径的唯一出处），沙箱得跟着给。
+cp "$REAL/tools/labels.py" "$SANDBOX/tools/" || {
+  echo "无法复制 labels.py（REAL=$REAL）" >&2
+  exit 1
+}
 printf 'print("FAKE COLLECT RAN")\n' > "$SANDBOX/tools/collector/collect.py"
 
 pass=0

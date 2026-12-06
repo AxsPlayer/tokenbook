@@ -301,8 +301,8 @@ class BuiltinMetadataTest(ConfigSandbox):
     """没有任何配置时也要能用：本工作台与第三方软件自带识别，其余归「未归类」。"""
 
     def test_self_jobs_are_grouped_by_kind(self):
-        self.assertEqual(sm._module_of("com.model-management.collect", "timer"), "workbench.collect")
-        self.assertEqual(sm._module_of("com.model-management.serve", "service"), "workbench.runtime")
+        self.assertEqual(sm._module_of("com.tokenbook.collect", "timer"), "workbench.collect")
+        self.assertEqual(sm._module_of("com.tokenbook.serve", "service"), "workbench.runtime")
         self.assertEqual(sm._project_of("workbench.collect"), "workbench")
 
     def test_third_party_is_recognised_without_config(self):
@@ -354,7 +354,7 @@ class BuiltinMetadataTest(ConfigSandbox):
         self.assertEqual(sm._short_name("agent-autoloop"), "agent-autoloop")
 
     def test_builtin_name_wins_for_self_jobs(self):
-        self.assertEqual(sm._short_name("com.model-management.serve"), "工作台服务（当前页面）")
+        self.assertEqual(sm._short_name("com.tokenbook.serve"), "工作台服务（当前页面）")
 
 
 class CustomMetadataTest(ConfigSandbox):
@@ -434,7 +434,7 @@ class BrokenConfigTest(ConfigSandbox):
         self.assertTrue(loaded.error)
         self.assertFalse(loaded.configured)
         # 退回内置：本工作台的任务照样能分对组。
-        self.assertEqual(sm._module_of("com.model-management.collect", "timer"), "workbench.collect")
+        self.assertEqual(sm._module_of("com.tokenbook.collect", "timer"), "workbench.collect")
 
     def test_non_object_root_is_reported(self):
         self.write_config("[1, 2, 3]")
@@ -527,7 +527,7 @@ class ServeEndpointTest(ConfigSandbox):
         label = sm.meta().serve_label
         jobs = [
             {"label": label, "name": "工作台服务（当前页面）"},
-            {"label": "com.model-management.collect", "name": "额度账单全量"},
+            {"label": "com.tokenbook.collect", "name": "额度账单全量"},
         ]
         sm.set_serve_endpoint("127.0.0.1", 8770)
         serve = sm._stamp_serve(jobs)

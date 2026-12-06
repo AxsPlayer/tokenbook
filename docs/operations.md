@@ -14,18 +14,18 @@ python3 server.py --port 8770 --data-dir "$HOME/Documents/model-ledger"
 
 页面左下角写着 `127.0.0.1:8770`（点一下复制整条地址）；定时任务页「工作台服务（当前页面）」那一行的计划列也写着同样的地址。
 
-端口被别的东西长期占着时，launchd 会每 10 秒重试一次，并把这条错写进 `~/Library/Logs/model-management/server.log`——它是在提醒你端口冲突要处理，不是噪音。真冲突了就改端口（上面三处一起改），别去清日志。
+端口被别的东西长期占着时，launchd 会每 10 秒重试一次，并把这条错写进 `~/Library/Logs/tokenbook/server.log`——它是在提醒你端口冲突要处理，不是噪音。真冲突了就改端口（上面三处一起改），别去清日志。
 
 ## 常驻服务（launchd）
 
 先把模板里的占位符换成你的路径，再加载。**不要直接对仓库里的模板 `launchctl load`**：
 
 ```bash
-mkdir -p ~/Library/LaunchAgents ~/Library/Logs/model-management
+mkdir -p ~/Library/LaunchAgents ~/Library/Logs/tokenbook
 sed -e "s#/PATH/TO/model-management#$(pwd)#g" \
     -e "s#/Users/YOU#$HOME#g" \
-    tools/launchd/com.model-management.serve.example.plist \
-    > ~/Library/LaunchAgents/com.model-management.serve.plist
+    tools/launchd/com.tokenbook.serve.example.plist \
+    > ~/Library/LaunchAgents/com.tokenbook.serve.plist
 bash tools/load-serve.sh
 ```
 
@@ -34,7 +34,7 @@ bash tools/load-serve.sh
 已经写好 plist 之后，也可以自己执行：
 
 ```bash
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.model-management.serve.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.tokenbook.serve.plist
 ```
 
 ### 两个必须知道的坑
@@ -45,8 +45,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.model-management.ser
 加载过一次就够了，之后登录自动带起。
 
 ```bash
-launchctl kickstart -k gui/$(id -u)/com.model-management.serve   # 重启
-launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.model-management.serve.plist   # 卸载
+launchctl kickstart -k gui/$(id -u)/com.tokenbook.serve   # 重启
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.tokenbook.serve.plist   # 卸载
 bash tools/restart.sh                                            # 改完代码后重启并校验
 ```
 
@@ -158,6 +158,25 @@ python3 tools/healthcheck.py --days 14 --skip-validate
 
 | 路径 | 内容 |
 |---|---|
-| `~/Library/Logs/model-management/server.log` | 常驻服务 stdout |
-| `~/Library/Logs/model-management/server.err.log` | 常驻服务 stderr |
+| `~/Library/Logs/tokenbook/server.log` | 常驻服务 stdout |
+| `~/Library/Logs/tokenbook/server.err.log` | 常驻服务 stderr |
 | `scratch/collect/<时间戳>/` | 每轮采集的截图、证据文本、`run-complete.json` |
+
+## label 为什么叫 `com.tokenbook.*`
+
+launchd 的任务名（label）只在一处定义：`tools/labels.py`。以前它散在十几个脚本和 plist 里，改一次名要动十几处，漏一处就是「任务在跑、监控看不见」。
+
+早期版本用的是 `com.model-management.*`（仓库目录还是那个名字）。改名之后：
+
+- **旧名字仍然被识别**：`labels.py` 先看机器上实际装的是哪个 plist，装了旧的就用旧的。所以升级不会让已有任务从页面上消失。
+- **重跑安装脚本会把旧任务收掉**：`install_*.sh` 在装新名字之前先 `bootout` 旧 label，把旧 plist 改名成 `*.plist.retired` 留存（不删，新任务跑过一轮确认正常后再手动删）。
+- **别两个都留着**：新旧同时挂着会让采集一小时跑两遍、账本里多出一批重复记录。页面上看不出异常，只有浏览器被多开几次。
+- 日志目录同步迁到 `~/Library/Logs/tokenbook`；旧机器上还留着 `model-management` 目录时，`labels.py --log-dir` 会继续指旧目录，历史日志不会断在半路。
+
+自己查现在叫什么：
+
+```bash
+python3 tools/labels.py all          # 这台机器实际生效的五个 label
+python3 tools/labels.py all --new    # 新名字
+python3 tools/labels.py --log-dir    # 日志目录
+```

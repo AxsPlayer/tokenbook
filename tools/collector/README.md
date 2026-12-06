@@ -87,7 +87,7 @@
 `tools/collector/bin/open` 是一个 `open` 代理，采集器所有子进程（含兜底 agent）的 `PATH` 都以它开头：
 
 - `open <http(s) url>` → `open -a "ego lite" <url>`
-- `open -a "Google Chrome" / "Safari" / …` → 改成 ego lite，并记一行到 `~/Library/Logs/model-management/open-shim.log`
+- `open -a "Google Chrome" / "Safari" / …` → 改成 ego lite，并记一行到 `~/Library/Logs/tokenbook/open-shim.log`
 - 普通 App（`open -a YouNavi`）与自定义 scheme（`grokbot://…`）原样透传
 
 所以即使模型或脚本写错了 `open -a "Google Chrome"`，页面也只会出现在 ego lite；日志里能查到是谁尝试开的。
@@ -240,7 +240,7 @@ python3 -m unittest discover -s tests -v
 
 ## 每日例行
 
-任务定义在仓库里：`tools/collector/launchd/com.model-management.collect.example.plist`。
+任务定义在仓库里：`tools/collector/launchd/com.tokenbook.collect.example.plist`。
 安装脚本会按本机路径渲染 plist、注册 launchd，按 plist 里写的钟点跑全量（默认本机 `13:00`，**本机时区**；请用 `--at` 改成你自己的钟点）：
 
 ```bash
@@ -266,11 +266,11 @@ launchd 直接以 `/usr/bin/python3` 为 ProgramArguments 时读不了 `~/Docume
 
 同名 plist 模板在 `tools/collector/launchd/`，渲染前记得同步 `run_daily.sh` 的参数。
 
-日志：`~/Library/Logs/model-management/collector.log`（安装脚本会创建目录）。
+日志：`~/Library/Logs/tokenbook/collector.log`（安装脚本会创建目录）。
 
 ```bash
-launchctl kickstart -k gui/$(id -u)/com.model-management.collect   # 立刻跑一次
-launchctl print gui/$(id -u)/com.model-management.collect | head -20
+launchctl kickstart -k gui/$(id -u)/com.tokenbook.collect   # 立刻跑一次
+launchctl print gui/$(id -u)/com.tokenbook.collect | head -20
 ```
 
 ## 分档例行（小时 / 慢变）

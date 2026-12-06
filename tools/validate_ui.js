@@ -214,7 +214,7 @@ const scheduleFixture = {
         last_duration_text: '1.9s', runs_24h: 3, fails_24h: 3, spark: [{n:0,fail:0},{n:0,fail:0},{n:1,fail:1},{n:0,fail:0},{n:1,fail:1},{n:1,fail:1},{n:0,fail:0},{n:0,fail:0}], success_rate_7d: 0, streak_fail: 3, runs_total: 1 },
     },
     {
-      id: 'launchd:com.model-management.collect-hourly', name: '额度采集 · 每小时额度档', label: 'com.model-management.collect-hourly',
+      id: 'launchd:com.tokenbook.collect-hourly', name: '额度采集 · 每小时额度档', label: 'com.tokenbook.collect-hourly',
       kind: 'launchd', job_kind: 'timer', group: 'project', project: 'workbench', module: 'workbench.collect', category: 'workbench.collect', state: 'ok', high_freq: false,
       schedule: { text: '每 1 小时', next_label: '12-04 02:18', next_estimated: true, next_at: new Date(Date.now() + 1800000).toISOString(), clocks: [] },
       stats: { last_at: new Date(Date.now() - 900000).toISOString(), last_status: 'ok', last_code: 0,
@@ -293,8 +293,8 @@ vm.runInContext("state.schedule.jobs.find(j=>j.id==='launchd:com.example.web').d
 assert(!el('view').innerHTML.includes('data-tk-act="free_port"'), '端口被别的程序占着时不能给一键停');
 assert(el('view').innerHTML.includes('不替你停'), '要说清为什么不替用户停');
 // 行内操作：按后端给的 actions 画，不多画
-vm.runInContext("state.schedule.jobs.find(j=>j.id==='launchd:com.model-management.collect-hourly').actions=['run']; render()", context);
-assert(el('view').innerHTML.includes('data-tk-act="run" data-tk-id="launchd:com.model-management.collect-hourly"'), '有 run 权限的任务要出「立即跑」');
+vm.runInContext("state.schedule.jobs.find(j=>j.id==='launchd:com.tokenbook.collect-hourly').actions=['run']; render()", context);
+assert(el('view').innerHTML.includes('data-tk-act="run" data-tk-id="launchd:com.tokenbook.collect-hourly"'), '有 run 权限的任务要出「立即跑」');
 assert(!el('view').innerHTML.includes('data-tk-id="launchd:com.google.GoogleUpdater.wake"'), '第三方任务不能出操作按钮');
 vm.runInContext('state.schedule = scheduleFixture; render()', context);
 assert(vm.runInContext("NAV_ITEMS.some(i => i.to === 'schedule')", context), '侧栏要有定时任务入口');

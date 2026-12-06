@@ -1,5 +1,5 @@
 #!/bin/bash
-# 常驻入口，由 launchd（com.model-management.serve）调用。
+# 常驻入口，由 launchd（com.tokenbook.serve）调用。
 #
 # 为什么经 /bin/bash 而不是直接以 /usr/bin/python3 启动：
 # macOS TCC 下 launchd 直接启动 /usr/bin/python3 时读不了 ~/Documents，

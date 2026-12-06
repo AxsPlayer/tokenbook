@@ -33,8 +33,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from data_path import data_source, resolve_data_dir  # noqa: E402
+import labels as launchd_labels  # noqa: E402
 
-PLIST = Path.home() / "Library" / "LaunchAgents" / "com.model-management.collect.plist"
+# 装了哪个名字就查哪个：换 label 之后旧名字的 plist 可能还留着。
+PLIST = launchd_labels.plist_path("collect")
+COLLECT_LABEL = launchd_labels.active_label("collect")
 COLLECT_DIR = ROOT / "scratch" / "collect"
 GRACE = timedelta(minutes=45)  # 与 README 的超期口径一致：应触发时刻 + 45 分钟
 
@@ -403,10 +406,10 @@ def main() -> int:
     # ---- 7. launchd 注册 ----
     try:
         out = subprocess.run(["launchctl", "list"], capture_output=True, text=True, timeout=10).stdout
-        line = next((l for l in out.splitlines() if "com.model-management.collect" in l), None)
+        line = next((l for l in out.splitlines() if COLLECT_LABEL in l), None)
         report["launchd"] = {"registered": bool(line), "raw": line.strip() if line else None}
         if not line:
-            problems.append("launchd 任务 com.model-management.collect 没注册，明天这个点不会自动跑")
+            problems.append(f"launchd 任务 {COLLECT_LABEL} 没注册，明天这个点不会自动跑")
         else:
             parts = line.split()
             if len(parts) >= 2 and parts[1] not in ("0", "-"):

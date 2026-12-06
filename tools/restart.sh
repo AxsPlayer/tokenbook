@@ -1,12 +1,13 @@
 #!/bin/bash
-# 重启常驻服务（launchd: com.model-management.serve）。
+# 重启常驻服务（launchd: com.tokenbook.serve，旧机器上可能还是改名前的 label）。
 #
 # 为什么需要它：server.py 由 launchd 常驻，改完代码不会自动生效。
 # 忘了重启就会出现「界面明明改了却没变」——前端读到的还是旧接口。
 # 每次改完 server.py，跑一次这个。
 set -u
 
-LABEL="com.model-management.serve"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+LABEL="$(/usr/bin/python3 "$REPO/tools/labels.py" serve)"
 PORT="${1:-8770}"
 URL="http://127.0.0.1:${PORT}/api/costs"
 
@@ -34,5 +35,5 @@ sys.exit(1 if s.get("stale") else 0)
   fi
 done
 
-echo "重启后 ${URL} 未就绪，检查日志：~/Library/Logs/model-management*" >&2
+echo "重启后 ${URL} 未就绪，检查日志：$(/usr/bin/python3 "$REPO/tools/labels.py" --log-dir)" >&2
 exit 1

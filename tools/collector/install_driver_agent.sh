@@ -11,9 +11,12 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-LABEL="com.model-management.cuadriver"
+REPO="$(cd "$HERE/../.." && pwd)"
+LABELS_PY="$REPO/tools/labels.py"
+LABEL="$(/usr/bin/python3 "$LABELS_PY" cuadriver --new)"
 TARGET="$HOME/Library/LaunchAgents/$LABEL.plist"
-LOG_DIR="$HOME/Library/Logs/model-management"
+LOG_DIR="$(/usr/bin/python3 "$LABELS_PY" --log-dir)"
+. "$HERE/retire_legacy_label.sh"
 TEMPLATE="$HERE/launchd/$LABEL.plist"
 DRIVER="${CUA_DRIVER:-$HOME/.local/bin/cua-driver}"
 UID_NUM="$(id -u)"
@@ -52,6 +55,7 @@ install_agent() {
   # 同一个 socket 上只能有一个 daemon。先卸掉 launchd 任务，再把残留实例停掉，
   # 否则新实例启动时会撞上「already running」并以 1 退出，KeepAlive 又会反复重启它。
   # 顺序不能反：先 stop 的话，launchd 会立刻把它再拉起来。
+  retire_legacy_label cuadriver
   launchctl bootout "gui/$UID_NUM/$LABEL" 2>/dev/null || true
   if "$DRIVER" status 2>/dev/null | grep -q "daemon is running"; then
     echo "停掉正在运行的驱动实例…"
@@ -98,8 +102,12 @@ install_agent() {
 }
 
 uninstall_agent() {
-  launchctl bootout "gui/$UID_NUM/$LABEL" 2>/dev/null || true
-  rm -f "$TARGET"
+  local legacy
+  legacy="$(/usr/bin/python3 "$LABELS_PY" cuadriver --legacy)"
+  for label in "$LABEL" "$legacy"; do
+    launchctl bootout "gui/$UID_NUM/$label" 2>/dev/null || true
+    rm -f "$HOME/Library/LaunchAgents/$label.plist"
+  done
   echo "已卸载：$TARGET（日志保留在 $LOG_DIR）"
 }
 

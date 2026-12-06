@@ -31,6 +31,7 @@ WEB = (ROOT / "web").resolve()
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "collector"))
 import data_path as paths  # noqa: E402
+import labels as launchd_labels  # noqa: E402
 from data_path import data_source as describe_data  # noqa: E402
 from data_path import learned_rules_path  # noqa: E402
 from data_path import config_file  # noqa: E402
@@ -1131,7 +1132,9 @@ def build_collector_status() -> dict:
         "wake_scheduled": None,
         "wake_detail": None,
     }
-    plist_path = Path.home() / "Library" / "LaunchAgents" / "com.model-management.collect.plist"
+    # label 与 plist 路径只从 tools/labels.py 取：机器上装的是旧名字时也要认得出来。
+    collect_label = launchd_labels.active_label("collect")
+    plist_path = launchd_labels.plist_path("collect")
     schedule_interval = None
     if plist_path.is_file():
         try:
@@ -1145,7 +1148,7 @@ def build_collector_status() -> dict:
             pass
         try:
             proc = subprocess.run(
-                ["launchctl", "print", f"gui/{os.getuid()}/com.model-management.collect"],
+                ["launchctl", "print", f"gui/{os.getuid()}/{collect_label}"],
                 capture_output=True, text=True, timeout=5,
             )
             if proc.returncode == 0:

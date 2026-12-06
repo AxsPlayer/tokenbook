@@ -7,15 +7,21 @@
 #
 # 每日那一轮仍由 install_launchagent.sh 管（13:00，含模型兜底 + 截图）。
 # 这里只装两个 StartInterval 任务：
-#   com.model-management.collect-hourly  60 分钟   额度（web + cli）
-#   com.model-management.collect-slow   360 分钟   账单 + 订阅
+#   com.tokenbook.collect-hourly  60 分钟   额度（web + cli）
+#   com.tokenbook.collect-slow   360 分钟   账单 + 订阅
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-LOG_DIR="$HOME/Library/Logs/model-management"
 UID_NUM="$(id -u)"
-LABELS=(com.model-management.collect-hourly com.model-management.collect-slow)
+LABELS_PY="$REPO/tools/labels.py"
+KINDS=(collect-hourly collect-slow)
+LABELS=()
+for kind in "${KINDS[@]}"; do
+  LABELS+=("$(/usr/bin/python3 "$LABELS_PY" "$kind" --new)")
+done
+LOG_DIR="$(/usr/bin/python3 "$LABELS_PY" --log-dir)"
+. "$HERE/retire_legacy_label.sh"
 
 usage() {
   cat <<EOF
@@ -45,8 +51,10 @@ render() {
 install_agents() {
   mkdir -p "$HOME/Library/LaunchAgents" "$LOG_DIR"
   chmod +x "$HERE/run_interval.sh"
-  for label in "${LABELS[@]}"; do
+  for i in "${!LABELS[@]}"; do
+    label="${LABELS[$i]}"
     target="$(render "$label")"
+    retire_legacy_label "${KINDS[$i]}"
     launchctl bootout "gui/$UID_NUM/$label" 2>/dev/null || true
     if ! launchctl bootstrap "gui/$UID_NUM" "$target" 2>/dev/null; then
       echo "bootstrap 未成功，回退 launchctl load -w（$label）" >&2
@@ -62,10 +70,13 @@ install_agents() {
 }
 
 uninstall_agents() {
-  for label in "${LABELS[@]}"; do
-    launchctl bootout "gui/$UID_NUM/$label" 2>/dev/null || true
-    rm -f "$HOME/Library/LaunchAgents/$label.plist"
-    echo "已卸载：$label"
+  for i in "${!LABELS[@]}"; do
+    # 新旧名字都清：只卸新名字的话，改名前的旧任务还会继续跑，用户以为停了。
+    for label in "${LABELS[$i]}" "$(/usr/bin/python3 "$LABELS_PY" "${KINDS[$i]}" --legacy)"; do
+      launchctl bootout "gui/$UID_NUM/$label" 2>/dev/null || true
+      rm -f "$HOME/Library/LaunchAgents/$label.plist"
+      echo "已卸载：$label"
+    done
   done
 }
 
