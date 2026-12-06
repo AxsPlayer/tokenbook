@@ -176,7 +176,7 @@ Six steps, any failure exits non-zero:
 
 ## 📦 Releasing
 
-This repo is the **development** repository. The public one is a separate history: each release is a single snapshot commit with no development commits behind it, so the public repo cannot accept external PRs — changes have to be carried back by hand. Releases go through `tools/publish.sh`:
+The public repo carries a **snapshot history**: each release is a single commit with no development commits behind it. Work happens on a separate private line, where commits are cheap and experiments are free, and only what is ready gets published. The cost is that this history cannot be matched up, so external PRs do not apply — changes have to be carried back by hand. Releases go through `tools/publish.sh`:
 
 ```bash
 bash tools/publish.sh 0.1.5                 # bump version → push dev → snapshot → push public → create release
