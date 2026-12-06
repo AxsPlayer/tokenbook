@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000038",
+      "type": "compare",
+      "model_id": "tts",
+      "model_name": "语音合成",
+      "route_id": null,
+      "route_name": null,
+      "note": "补一条同题并排：同一段文本两个 TTS 各出一版。",
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "created_at_label": "2026-01-01 00:46 Asia/Shanghai",
+      "status": "queued",
+      "executed": false,
+      "effects": "none"
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000039",
+      "type": "compare",
+      "model_id": "asr",
+      "model_name": "语音识别",
+      "route_id": null,
+      "route_name": null,
+      "note": "需要一个模型跑出可留档的转写样本，才有对照起点。目前 0 条记录。",
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "created_at_label": "2026-01-01 00:46 Asia/Shanghai",
+      "status": "queued",
+      "executed": false,
+      "effects": "none"
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000003a",
+      "type": "compare",
+      "model_id": "text",
+      "model_name": "文本大模型",
+      "route_id": null,
+      "route_name": null,
+      "note": "做一题同题并排：同一提示词交给 Example DeepSeek V4.1 Flash 与 Claude Opus 5.5 Max，各出一份可核对的产出。目前两个通道都只有路由建议，无实测。",
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "created_at_label": "2026-01-01 00:46 Asia/Shanghai",
+      "status": "queued",
+      "executed": false,
+      "effects": "none"
+    }
+  ]
+}

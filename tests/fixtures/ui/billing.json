@@ -1,0 +1,1604 @@
+{
+  "schema": "model-management-billing/v1",
+  "honesty": "只写有来源的历史事实。没有核验过的剩余额度必须标「未核验」，禁止编造或把套餐名称里的数字当成余额。",
+  "items": [
+    {
+      "id": "example-dream",
+      "name": "Example Dream maestro VIP",
+      "vendor": "Example Dream",
+      "account": "示例账户",
+      "paying": true,
+      "plan": "maestro VIP",
+      "renewal_label": "2027-11-01 22:17 北京时间 到期（maestro）",
+      "renewal_certainty": "官方页面原样读取（自动采集）",
+      "balance": {
+        "status": "已核验",
+        "value": 1000,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Dream会员积分。与方舟 / Example Dream视觉 API 额度不通用。",
+      "per_model": [],
+      "manage_label": "Example Dream AI",
+      "manage_url": "https://example.com/dream/",
+      "related_software_ids": [
+        "example-canvas",
+        "example-novel"
+      ],
+      "verification_checked_at": "example:-90m",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 1000,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "quota_denominator": null,
+      "credit_batches": [
+        {
+          "value": 50.0,
+          "expires_at": "example:+90d",
+          "expires_label": "2027-12-03 23:59 北京时间",
+          "reset_label": null,
+          "bucket": null
+        },
+        {
+          "value": 60.0,
+          "expires_at": "example:+180d",
+          "expires_label": "2027-12-17 23:59 北京时间",
+          "reset_label": null,
+          "bucket": null
+        },
+        {
+          "value": 70.0,
+          "expires_at": "example:+7d",
+          "expires_label": "2027-12-31 23:59 北京时间",
+          "reset_label": null,
+          "bucket": null
+        }
+      ],
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "maestro",
+        "starts_at": "example:+365d",
+        "expires_at": "example:+30d",
+        "expires_label": "2027-11-01 22:17 北京时间 到期（maestro）",
+        "date_semantics": "expires"
+      },
+      "provenance": {
+        "source": "example-novel credit get -j --full；example-novel account get -j --full",
+        "checked_at": "example:-90m",
+        "request_id": "20261120222935B09373488CBDF04E019D",
+        "read_only": true
+      },
+      "live_source_reason": null,
+      "credit_batches_checked_at": "2026-01-01T00:00:00+08:00",
+      "credit_batches_note": "批次明细来自 2026-01-01 官方画布读到的三批（7 / 8,417 / 18,480）；Example Dream页面只显示「2.6万」，不提供批次接口，采集器无法自动刷新，需人工定期核一次。",
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "id": "example-libtv",
+      "name": "Example LibTV 至尊版 VIP",
+      "vendor": "Example LibTV",
+      "account": "示例账户",
+      "paying": true,
+      "plan": "至尊版VIP-50500积分 连续包年",
+      "renewal_label": "2027-11-08 到期（至尊版VIP-50500积分 连续包年）",
+      "renewal_certainty": "官方页面原样读取；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 1137,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example LibTV 账号额度。调用会消耗积分；付费生成须另行授权。",
+      "per_model": [],
+      "manage_label": "Example LibTV",
+      "manage_url": "https://example.com/libtv/",
+      "related_software_ids": [
+        "example-libtv-mcp"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "至尊版VIP-50500积分 连续包年",
+        "expires_at": "example:+90d",
+        "expires_label": "2027-11-08 到期（至尊版VIP-50500积分 连续包年）",
+        "starts_at": "example:+180d",
+        "auto_renew": false,
+        "note": "购买记录：2026-01-01 豪华版VIP 12个月 ¥6,999；2026-01-01 升级至尊版VIP-50500积分 连续包年 ¥2,806.96",
+        "date_semantics": "expires"
+      },
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/libtv/ 账户弹窗，以及 https://example.com/libart/calculation 积分明细",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方 CLI 未安装（未另授权安装）；已连接的 Example LibTV 接口只返回会员档位，不返回剩余积分。余额以官方网页为准。",
+      "quota_denominator": null,
+      "expiry_title": "会员到期",
+      "credit_buckets": [
+        {
+          "name": "会员积分",
+          "value": 10311,
+          "unit": "积分",
+          "denominator": null,
+          "reset_label": null,
+          "note": "官方页（https://example.com/libart/transaction）只显示总额 10311；2026-01-01 升级至尊版（50,500 积分/年）后不再显示分桶与有效期"
+        }
+      ],
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 1091,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "credit_buckets_previous": [
+        {
+          "name": "会员订阅积分",
+          "value": 14842,
+          "unit": "积分",
+          "denominator": 17700,
+          "reset_label": "2026/12/02 08:00 重置（官方页未标时区）",
+          "note": "当期剩余 14,842 / 17,700"
+        },
+        {
+          "name": "模型卡积分",
+          "value": 11378,
+          "unit": "积分",
+          "expires_label": null,
+          "note": "到期日未核验；官方「已获取」页当时显示暂无记录"
+        },
+        {
+          "name": "通用充值积分",
+          "value": 0,
+          "unit": "积分",
+          "note": null
+        },
+        {
+          "name": "免费积分",
+          "value": 0,
+          "unit": "积分",
+          "note": null
+        }
+      ],
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai",
+      "credit_batches": [
+        {
+          "value": 50.0,
+          "expires_at": "example:+7d",
+          "expires_label": "2027-12-03 23:59 北京时间",
+          "reset_label": "2027/01/02 08:00 重置",
+          "bucket": "至尊版套餐积分"
+        },
+        {
+          "value": 60.0,
+          "expires_at": "example:+365d",
+          "expires_label": "2027-12-17 23:59 北京时间",
+          "reset_label": null,
+          "bucket": "模型卡Seedance 2.5 7500积分"
+        }
+      ],
+      "credit_batches_checked_at": "2026-01-01T00:00:00+08:00",
+      "payments": [
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 6999.0,
+          "currency": "CNY",
+          "plan": "豪华版VIP 12个月",
+          "cycle": "yearly",
+          "kind": "subscription",
+          "type": "purchase",
+          "order": "ORD_20261021172122145sbtz3",
+          "source": "https://example.com/libart/transaction",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 2806.96,
+          "currency": "CNY",
+          "plan": "【由豪华版VIP 12个月升级】至尊版VIP-50500积分 连续包年",
+          "cycle": "yearly",
+          "kind": "subscription",
+          "type": "purchase",
+          "order": "ORD_20261101223743399KFTuU",
+          "source": "https://example.com/libart/transaction",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 499.0,
+          "currency": "CNY",
+          "plan": "Seedance 2.5 7500积分",
+          "cycle": null,
+          "kind": "topup",
+          "type": "purchase",
+          "order": "ORD_20261101165551119M34LY",
+          "source": "https://example.com/libart/transaction",
+          "checked_at": "example:-90m"
+        }
+      ],
+      "payments_checked_at": "2026-01-01T00:00:00+08:00",
+      "first_paid_at": "2026-01-01T00:00:00+08:00",
+      "last_paid_at": "2026-01-01T00:00:00+08:00",
+      "payment_status": "Seedance 2.5 7500积分 最近实付 499.0 CNY（2026-01-01）",
+      "last_payment": {
+        "paid_at": "2026-01-01T00:00:00+08:00",
+        "amount": 499.0,
+        "currency": "CNY",
+        "plan": "Seedance 2.5 7500积分",
+        "kind": "topup"
+      }
+    },
+    {
+      "id": "example-devin",
+      "name": "Example Devin Max",
+      "vendor": "Example Devin",
+      "account": "示例用户",
+      "paying": true,
+      "plan": "Example Devin Max",
+      "renewal_label": "续订日期 December 24, 2026",
+      "renewal_certainty": "官方页面原样读取；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 26.0,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Devin 账户任务额度，不是单个模型余额。",
+      "per_model": [],
+      "manage_label": "Example Devin",
+      "manage_url": "https://example.com/example-devin-cli/",
+      "related_software_ids": [
+        "example-devin-cli"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "Example Devin Max",
+        "renews_at": "2026-01-01T00:00:00+08:00",
+        "renews_label": "续订日期 December 24, 2026",
+        "date_semantics": "renews",
+        "auto_renew": true,
+        "auto_renew_checked_at": "example:-90m"
+      },
+      "provenance": {
+        "source": "官方 CLI example-devin-cli auth status 确认身份与 Pro；剩余额度来自 示例采集器 只读官方页 https://example.com/example-devin-cli/settings/usage 与 /settings/plans",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "本轮规则未命中且该档不调兜底，保留 2026-01-01T00:00:00+08:00 的核验余额。 已打开（页面/窗口：Usage & limits - Example Devin），但没有可识别的额度/套餐字段；预期能读到：balance、usage、on-demand、remaining",
+      "quota_denominator": null,
+      "expiry_title": "计划续费",
+      "usage_windows": [
+        {
+          "name": "周额度（套餐内）",
+          "used_percent": 74.0,
+          "reset_label": "2026-12-06 23:45（北京时间）"
+        }
+      ],
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 28.0,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai",
+      "payments": [
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 176.36,
+          "currency": "USD",
+          "plan": null,
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/example-devin-cli/org/daniel-ding-d33a18583c0b/settings/invoices",
+          "checked_at": "example:-90m"
+        }
+      ],
+      "payments_checked_at": "2026-01-01T00:00:00+08:00",
+      "first_paid_at": "2026-01-01T00:00:00+08:00",
+      "last_paid_at": "2026-01-01T00:00:00+08:00",
+      "last_payment": {
+        "paid_at": "2026-01-01T00:00:00+08:00",
+        "amount": 176.36,
+        "currency": "USD",
+        "plan": null,
+        "kind": "subscription"
+      }
+    },
+    {
+      "id": "example-deepseek",
+      "name": "Example DeepSeek 官方 API",
+      "vendor": "Example DeepSeek",
+      "account": "示例账户",
+      "paying": true,
+      "plan": "按量计费（官方 API 充值余额）",
+      "renewal_label": "充值余额官方说明不过期；当前无有效赠送额度",
+      "renewal_certainty": "开放平台用量页展示充值余额；赠送账单中唯一一笔 Harness 赠金已用完并过期。",
+      "balance": {
+        "status": "已核验",
+        "value": 1411,
+        "unit": "元",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example DeepSeek 官方账户余额。",
+      "per_model": [],
+      "manage_label": "Example DeepSeek 开放平台",
+      "manage_url": "https://example.com/deepseek/",
+      "related_software_ids": [
+        "example-harness"
+      ],
+      "verification_checked_at": "example:-90m",
+      "live_source_reason": "官方 Harness / dsh 无余额命令；未读取本地密钥。余额以开放平台官方页为准。",
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/deepseek/usage 与 /transactions（充值账单、赠送账单）",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "quota_denominator": null,
+      "membership": {
+        "verified": false,
+        "active": false,
+        "level": null,
+        "expires_at": null,
+        "expires_label": "充值余额官方说明不过期；当前无有效赠送额度"
+      },
+      "expiry_title": "余额有效期"
+    },
+    {
+      "id": "example-grok",
+      "name": "Example Grok Ultra",
+      "vendor": "Example Grok",
+      "account": null,
+      "paying": true,
+      "plan": "Premium",
+      "renewal_label": "Your plan ends on Jan 1, 2027",
+      "renewal_certainty": "官方页面原样读取；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 0.0,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Grok 账户用量。每周包含用量与套餐内其他应用共享；额外用量积分与 Cursor 共用。",
+      "per_model": [],
+      "manage_label": "Example Grok Dashboard",
+      "manage_url": "https://example.com/grok/dashboard",
+      "related_software_ids": [
+        "example-grok-bot"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "Premium",
+        "expires_at": "example:+30d",
+        "expires_label": "Your plan ends on Jan 1, 2027",
+        "date_semantics": "expires",
+        "auto_renew": false,
+        "auto_renew_checked_at": "example:-90m"
+      },
+      "expiry_title": "每周用量重置",
+      "quota_denominator": null,
+      "usage_windows": [
+        {
+          "name": "每周用量限制",
+          "used_percent": 100.0,
+          "reset_label": "Resets Dec 5"
+        }
+      ],
+      "provenance": {
+        "source": "Example Grok 官方用量说明（本会话只读）",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方用量：套餐 Ultra，每周用量限制已用 0.1%（与套餐内其他应用共享），剩余 99.9%；额外用量积分剩余 $13.63。每周用量限制于 2026-01-01 13:56 北京时间重置。",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 9.0,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai",
+      "payments": [
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 47.29,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 200.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 5.0,
+          "currency": "USD",
+          "plan": "Credits top-up",
+          "cycle": null,
+          "kind": "topup",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 200.0,
+          "currency": "USD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 20.0,
+          "currency": "USD",
+          "plan": "Credits top-up",
+          "cycle": null,
+          "kind": "topup",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 40.98,
+          "currency": "SGD",
+          "plan": "Subscription",
+          "cycle": null,
+          "kind": "subscription",
+          "type": "purchase",
+          "order": null,
+          "source": "https://example.com/grok/dashboard/billing/invoices",
+          "checked_at": "example:-90m"
+        }
+      ],
+      "payments_checked_at": "2026-01-01T00:00:00+08:00",
+      "first_paid_at": "2026-01-01T00:00:00+08:00",
+      "last_paid_at": "2026-01-01T00:00:00+08:00",
+      "last_payment": {
+        "paid_at": "2026-01-01T00:00:00+08:00",
+        "amount": 40.98,
+        "currency": "SGD",
+        "plan": "Subscription",
+        "kind": "subscription"
+      }
+    },
+    {
+      "id": "example-buddy",
+      "name": "Example Buddy",
+      "vendor": "Example Media",
+      "account": "示例账户",
+      "paying": true,
+      "plan": "高级版 · 连续包月",
+      "renewal_label": "2027/01/01 07:03:32",
+      "renewal_certainty": "官方页面原样读取；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 1685,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Buddy / CodeBuddy 账号积分。与 Example Grok、Example Dream、Example LibTV 积分不通用。",
+      "per_model": [],
+      "manage_label": "Example Buddy 套餐与用量",
+      "manage_url": "https://example.com/example/profile/plans-usage",
+      "related_software_ids": [
+        "example-buddy"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "高级版 · 连续包月",
+        "auto_renew": true,
+        "auto_renew_checked_at": "example:-90m",
+        "date_semantics": "renews",
+        "renews_at": "2026-01-01T00:00:00+08:00",
+        "renews_label": "2027/01/01 07:03:32"
+      },
+      "payment_status": "Buddy One VIP订阅 最近实付 700.0 CNY（2026-01-01）",
+      "quota_denominator": 905,
+      "credit_batches": [
+        {
+          "value": 50.0,
+          "expires_at": "example:+90d",
+          "expires_label": "2027-12-03 23:59 北京时间",
+          "reset_label": null,
+          "bucket": "Buddy 加油站签到"
+        },
+        {
+          "value": 60.0,
+          "expires_at": "example:+180d",
+          "expires_label": "2027-12-17 23:59 北京时间",
+          "reset_label": null,
+          "bucket": "基础积分"
+        },
+        {
+          "value": 70.0,
+          "expires_at": "example:+7d",
+          "expires_label": "2027-12-31 23:59 北京时间",
+          "reset_label": null,
+          "bucket": "赠送积分"
+        },
+        {
+          "value": 80.0,
+          "expires_at": "example:+365d",
+          "expires_label": "2027-01-14 23:59 北京时间",
+          "reset_label": null,
+          "bucket": "Buddy 加油站签到"
+        }
+      ],
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/example/profile/plans-usage，账号 示例账户，已展开全部 5 笔平台奖励",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方页核验了剩余积分、基础积分刷新时间和 5 笔平台奖励有效期。未点击升级或购买。",
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai",
+      "credit_batches_checked_at": "2026-01-01T00:00:00+08:00",
+      "credit_batches_note": "六条积分桶来自 2026-01-01 手工核验；页面「积分明细」分桶渲染不全（本轮读到 6,784.47，余额 7,290.47），所以自动采集不覆盖这批数字。",
+      "payments": [
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 140.0,
+          "currency": "CNY",
+          "plan": "高级版订阅",
+          "cycle": "monthly",
+          "kind": "subscription",
+          "type": "purchase",
+          "order": "EXAMPLE-ORDER",
+          "source": "https://example.com/example/profile/billing",
+          "checked_at": "example:-90m"
+        },
+        {
+          "paid_at": "2026-01-01T00:00:00+08:00",
+          "amount": 700.0,
+          "currency": "CNY",
+          "plan": "Buddy One VIP订阅",
+          "cycle": "monthly",
+          "kind": "subscription",
+          "type": "purchase",
+          "order": "EXAMPLE-ORDER",
+          "source": "https://example.com/example/profile/billing",
+          "checked_at": "example:-90m"
+        }
+      ],
+      "payments_checked_at": "2026-01-01T00:00:00+08:00",
+      "first_paid_at": "2026-01-01T00:00:00+08:00",
+      "last_paid_at": "2026-01-01T00:00:00+08:00",
+      "last_payment": {
+        "paid_at": "2026-01-01T00:00:00+08:00",
+        "amount": 700.0,
+        "currency": "CNY",
+        "plan": "Buddy One VIP订阅",
+        "kind": "subscription"
+      }
+    },
+    {
+      "id": "example-navi",
+      "name": "Example Navi",
+      "vendor": "Example Navi",
+      "account": "示例（登录用户名 u-1y3v0hx1）",
+      "paying": false,
+      "plan": "Free（购买积分页标注为当前套餐）",
+      "renewal_label": "下次刷新：2026/12/08 00:01",
+      "renewal_certainty": "官方页面原样读取；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 1822,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Navi 云端转写、模型与生成共用积分。本地转写不消耗积分。",
+      "per_model": [],
+      "manage_label": "Example Navi",
+      "manage_url": "https://example.com/navi",
+      "related_software_ids": [
+        "example-navi"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "Free",
+        "expires_at": null
+      },
+      "payment_status": "当前套餐为 Free",
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例机器 本机 Example Navi.app 只读：应用内账户页与「订阅与积分 / 购买积分」页",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "应用内购买积分页曾读到可用积分 2,874.89（2026-01-01 核验，Free 套餐）；11-23 起该页只显示套餐与 FREE，无积分/账单/用量只读字段，当前状态为未核验。",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 1546,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai",
+      "credit_batches": [
+        {
+          "value": 50.0,
+          "expires_at": "example:+30d",
+          "expires_label": "2027-12-03 23:59 北京时间",
+          "reset_label": null,
+          "bucket": null
+        },
+        {
+          "value": 60.0,
+          "expires_at": "example:+90d",
+          "expires_label": "2027-12-17 23:59 北京时间",
+          "reset_label": null,
+          "bucket": null
+        }
+      ],
+      "credit_batches_checked_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "id": "example-gpt",
+      "name": "Example GPT / Codex",
+      "vendor": "Example GPT",
+      "account": "ChatGPT 桌面应用已登录",
+      "paying": false,
+      "plan": "ChatGPT 免费版",
+      "renewal_label": "2026-12-21 14:05（北京时间）",
+      "renewal_certainty": "官方页面原样读取（自动采集）",
+      "balance": {
+        "status": "已核验",
+        "value": 68.0,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "ChatGPT / Codex 账户额度，尚未核验。",
+      "per_model": [],
+      "manage_label": "ChatGPT 使用情况",
+      "manage_url": "https://example.com/chat/settings/usage",
+      "related_software_ids": [
+        "codex-cli"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": false,
+        "active": true,
+        "level": "ChatGPT 免费版",
+        "expires_at": null
+      },
+      "payment_status": "未知",
+      "quota_denominator": null,
+      "provenance": {
+        "source": "本机只读：/Applications/Example App.app；示例采集器「个人娱乐」与「个人工作」配置只读 https://example.com/chat/，均未登录",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "本轮规则未命中且该档不调兜底，保留 2026-01-01T00:00:00+08:00 的核验余额。 已打开（页面/窗口：请稍候…），但没有可识别的额度/套餐字段；预期能读到：usage、用量、限额、remaining、%、reset、重置",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 76.0,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "usage_windows": [
+        {
+          "name": "每月使用限额",
+          "used_percent": 32.0,
+          "reset_label": "2026-12-21 14:05（北京时间）"
+        }
+      ],
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "id": "example-ark",
+      "name": "Example Dream / Example Volcano官方 API（待接入）",
+      "vendor": "Example Dream / Example Volcano",
+      "account": null,
+      "paying": false,
+      "plan": "未接入",
+      "renewal_label": "—",
+      "renewal_certainty": "未接入、未试跑",
+      "balance": {
+        "status": "未接入",
+        "value": null,
+        "unit": null,
+        "as_of": null,
+        "note": "示例说明"
+      },
+      "scope": "方舟 / Example Dream视觉 API / 豆包音乐官方计费，与会员积分不通用。",
+      "per_model": [],
+      "manage_label": "Example Volcano方舟",
+      "manage_url": "https://example.com/console/",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "payment_status": "未知",
+      "live_source_reason": "未接入不等于没有付费；账单与余额尚未核验。",
+      "quota_denominator": null,
+      "hidden": true,
+      "hidden_at": "2026-01-01T00:00:00+08:00",
+      "hidden_reason": "重复：Example Dream会员额度已在「Example Dream maestro VIP」单列；此处是Example Volcano方舟 API（未接入、无余额），留着会让人以为有两个Example Dream。"
+    },
+    {
+      "id": "example-mlx",
+      "name": "本机 MLX 工具链",
+      "vendor": "本地",
+      "account": "example-user",
+      "paying": false,
+      "plan": "本地计算，无订阅",
+      "renewal_label": "—",
+      "renewal_certainty": "不适用",
+      "balance": {
+        "status": "不适用",
+        "value": null,
+        "unit": null,
+        "as_of": null,
+        "note": "示例说明"
+      },
+      "scope": "本机计算资源。",
+      "per_model": [],
+      "manage_label": null,
+      "manage_url": null,
+      "related_software_ids": [
+        "example-mlx-serve",
+        "example-mlx-audio",
+        "example-mflux",
+        "example-mlx-video",
+        "ffmpeg"
+      ],
+      "verification_checked_at": "example:-90m",
+      "quota_denominator": null,
+      "hidden": true,
+      "hidden_at": "2026-01-01T00:00:00+08:00",
+      "hidden_reason": "本地 MLX 工具链没有云端订阅，不属于「额度与付费」。"
+    },
+    {
+      "id": "example-traffic",
+      "name": "Example Traffic",
+      "category": "非模型",
+      "vendor": "Example Pay",
+      "account": "个人项目邮箱",
+      "paying": true,
+      "plan": "边缘访问",
+      "renewal_label": "2026/12/24 到期",
+      "renewal_certainty": "官方页面原样读取；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 2370,
+        "unit": "GB",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Traffic 订阅流量，不是模型积分。不要用该 VPN 走外网下载模型。",
+      "per_model": [],
+      "manage_label": "Example Traffic 控制台",
+      "manage_url": "https://example.com/console/#/dashboard",
+      "related_software_ids": [
+        "example-traffic"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "边缘访问",
+        "expires_at": "example:+180d",
+        "expires_label": "2026/12/24 到期",
+        "date_semantics": "expires"
+      },
+      "quota_denominator": 80,
+      "provenance": {
+        "source": "示例采集器 只读官方控制台 https://example.com/console/#/dashboard",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方控制台核验了订阅名、到期日和已用/总量流量。未点击购买或续费。",
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai",
+      "usage_windows": [
+        {
+          "name": "套餐流量",
+          "used_percent": 46.75,
+          "reset_label": "2026-12-24 流量重置（北京时间）",
+          "reset_days": 20,
+          "reset_at": "example:+3h"
+        }
+      ]
+    },
+    {
+      "id": "example-router",
+      "name": "Example Router",
+      "vendor": "Example Router",
+      "account": "已登录个人账户",
+      "paying": true,
+      "plan": "Pay-as-you-go",
+      "renewal_label": "按量余额，未见到期日",
+      "renewal_certainty": "官方 Credits 页展示的是可用余额，不是订阅到期。",
+      "balance": {
+        "status": "已核验",
+        "value": 2507,
+        "unit": "美元",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Router 按量余额，可在该平台调用多种模型。",
+      "per_model": [],
+      "manage_label": "Example Router Credits",
+      "manage_url": "https://example.com/router/settings/credits",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "Pay-as-you-go",
+        "expires_at": null,
+        "expires_label": null
+      },
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/router/settings/credits",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方 Credits 页给出可用余额 $35.88。",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 2001,
+        "unit": "美元",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      }
+    },
+    {
+      "id": "example-listen",
+      "name": "Example Listen",
+      "vendor": "Example Listen",
+      "account": "示例用户",
+      "paying": false,
+      "plan": "已登录，套餐名未在积分侧栏写明",
+      "renewal_label": "未看到到期日",
+      "renewal_certainty": "官方应用首页侧栏给出积分数字，明细页当时仍在加载，未见到期或套餐名。",
+      "balance": {
+        "status": "已核验",
+        "value": 2644,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Listen 账号积分，用于其音频/视频/图片生成。",
+      "per_model": [],
+      "manage_label": "Example Listen",
+      "manage_url": "https://example.com/listen/zh/app/home",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": false,
+        "active": true,
+        "level": null,
+        "expires_at": null
+      },
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/listen/zh/app/home，已登录 示例用户",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "侧栏官方数字为 100 积分；明细页未加载完成，套餐与到期日仍未核验。",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 2092,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      }
+    },
+    {
+      "id": "example-relay",
+      "name": "Example Relay",
+      "vendor": "Example Relay",
+      "account": "已登录个人账户",
+      "paying": true,
+      "plan": "钱包按量",
+      "renewal_label": "按量余额，未见到期日",
+      "renewal_certainty": "官方控制台钱包页展示余额，不是订阅到期。",
+      "balance": {
+        "status": "已核验",
+        "value": 2781,
+        "unit": "美元",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Relay 钱包余额，按美元实时折扣扣费。",
+      "per_model": [],
+      "manage_label": "Example Relay 控制台",
+      "manage_url": "https://example.com/console/dashboard",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "钱包按量",
+        "expires_at": null,
+        "expires_label": null
+      },
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/console/dashboard?tab=balance（不含 topup 参数）",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "本轮规则未命中且该档不调兜底，保留 2026-01-01T00:00:00+08:00 的核验余额。 已打开（页面/窗口：Example Relay：企业级AI大模型网关），但没有可识别的额度/套餐字段；预期能读到：balance、wallet、钱包、$",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 2183,
+        "unit": "美元",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      }
+    },
+    {
+      "id": "example-minimax",
+      "name": "Example MiniMax 开放平台",
+      "vendor": "Example MiniMax",
+      "account": "152****3640",
+      "paying": false,
+      "plan": "暂无订阅 Key",
+      "renewal_label": "未见付费订阅",
+      "renewal_certainty": "官方套餐管理页写明暂无订阅 Key，消费记录近 30 天共 0 条。",
+      "balance": {
+        "status": "已核验",
+        "value": 2918,
+        "unit": "元",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example MiniMax 开放平台账户额度，与本地 Example MiniMax 权重包不是同一件事。",
+      "per_model": [],
+      "manage_label": "Example MiniMax 控制台",
+      "manage_url": "https://example.com/minimax/console/plan",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": false,
+        "level": "暂无订阅 Key",
+        "expires_at": null,
+        "expires_label": null
+      },
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/minimax/console/plan 与 https://example.com/minimax/console/recharge-records",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "套餐页核验积分余额为 0；钱包页金额栏为破折号，未把破折号写成 0 元。",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 2274,
+        "unit": "元",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      }
+    },
+    {
+      "id": "example-fish",
+      "name": "Example Fish",
+      "vendor": "Example Fish",
+      "account": "My Team",
+      "paying": false,
+      "plan": "Free",
+      "renewal_label": "本月额度官方显示 11月27日 重置（未标时区）",
+      "renewal_certainty": "官方账单页写明本月额度 11月27日重置，未标注时区，不换算。",
+      "balance": {
+        "status": "已核验",
+        "value": 3055,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Fish 官方平台积分，与本地 Example Fish Drama 权重包不是同一件事。",
+      "per_model": [],
+      "manage_label": "Example Fish 账单",
+      "manage_url": "https://example.com/fish/zh-CN/app/billing/",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "Free",
+        "expires_at": null,
+        "expires_label": "本月额度官方显示 11月27日 重置（未标时区）"
+      },
+      "quota_denominator": 8000,
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/fish/zh-CN/app/billing/",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "本轮规则未命中且该档不调兜底，保留 2026-01-01T00:00:00+08:00 的核验余额。 抓取失败：打开 https://example.com/fish/zh-CN/app/billing/ 后停在了另一个站点：chrome-error://chromewebdata/",
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 2365,
+        "unit": "积分",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      }
+    },
+    {
+      "id": "example-bili",
+      "name": "Example Bili大会员",
+      "category": "非模型",
+      "vendor": "Example Bili",
+      "account": "示例账户",
+      "paying": true,
+      "plan": "年度大会员",
+      "renewal_label": "2026.12.08 到期",
+      "renewal_certainty": "官方页面原样读取；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 3192,
+        "unit": "大积分",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "B 站大会员与站内积分/卡券，不是模型调用额度。",
+      "per_model": [],
+      "manage_label": "B 站大会员",
+      "manage_url": "https://example.com/bili/big",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "年度大会员",
+        "expires_at": "example:+7d",
+        "expires_label": "2026.12.08 到期",
+        "auto_renew": true,
+        "auto_renew_checked_at": "example:-90m",
+        "date_semantics": "expires"
+      },
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/bili/account/home 与 https://example.com/bili/big",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方大会员页核验了账号「示例账户」、年度大会员及 1.0.0 到期。未点击续费。",
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai"
+    },
+    {
+      "id": "example-gemini",
+      "name": "Example Gemini",
+      "vendor": "Example Cloud",
+      "account": "示例用户",
+      "paying": true,
+      "plan": "Example Cloud AI Pro",
+      "renewal_label": "续订日期 2026年12月25日",
+      "renewal_certainty": "官方订阅页原样读取（自动采集）；页面未标时区，按北京时间解释",
+      "balance": {
+        "status": "已核验",
+        "value": 100.0,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Gemini 应用用量限额。与 Example Cloud Example Antigravity 桌面应用额度需另行核验。",
+      "per_model": [],
+      "manage_label": "Example Gemini 用量限额",
+      "manage_url": "https://example.com/gemini/usage",
+      "related_software_ids": [
+        "example-antigrav"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "Example Cloud AI Pro",
+        "expires_at": null,
+        "renews_at": "2026-01-01T00:00:00+08:00",
+        "renews_label": "续订日期 2026年12月25日",
+        "date_semantics": "renews",
+        "auto_renew": true,
+        "auto_renew_checked_at": "example:-90m"
+      },
+      "quota_denominator": null,
+      "usage_windows": [
+        {
+          "name": "当前用量",
+          "used_percent": 0.0,
+          "reset_label": "12:35（官方页时钟）"
+        },
+        {
+          "name": "每周限额",
+          "used_percent": 0.0,
+          "reset_label": "12月9日7:35（官方页标签）"
+        }
+      ],
+      "provenance": {
+        "source": "示例采集器 只读官方页 https://example.com/gemini/usage 与设置菜单；已登录 示例用户",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方用量页核验了已用百分比与重置标签；未见付费方案。",
+      "hidden": true,
+      "hidden_reason": "用户决定不再展示：网页端用量长期 100%（每次重置即回满），曲线无信息量；额度信息留在 Example Antigravity 周池卡上",
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai"
+    },
+    {
+      "id": "example-tokens",
+      "name": "Example Tokens",
+      "vendor": "Example Tokens",
+      "account": "example-user",
+      "paying": false,
+      "plan": "按量余额（管理员未开启在线充值）",
+      "renewal_label": "按量余额，未见到期日",
+      "renewal_certainty": "官方钱包页展示的是当前余额，不是订阅到期。页面同时写明管理员未开启在线充值功能。",
+      "balance": {
+        "status": "未接入",
+        "value": null,
+        "unit": "美元",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "scope": "Example Tokens 控制台按量余额。",
+      "per_model": [],
+      "manage_label": "Example Tokens 钱包管理",
+      "manage_url": "https://example.com/tokens/console/topup",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": null,
+        "expires_at": null
+      },
+      "payment_status": "当前余额为 0",
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器「个人工作」配置只读官方钱包页 https://example.com/tokens/console/topup，已登录 example-user",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "官方钱包页加载完成后核验了当前余额 $0.00；未见订阅到期日。",
+      "hidden": true,
+      "hidden_at": "2026-01-01T00:00:00+08:00",
+      "hidden_reason": "Example Tokens 用户 2026-01-01 表示暂不需要。"
+    },
+    {
+      "id": "example-read",
+      "name": "Example Reader",
+      "vendor": "Example Media",
+      "account": null,
+      "paying": false,
+      "plan": "未登录",
+      "renewal_label": "—",
+      "renewal_certainty": "示例采集器「个人娱乐」和「个人工作」两个配置打开官网都可见登录按钮，未见会员信息。",
+      "balance": {
+        "status": "未接入",
+        "value": null,
+        "unit": null,
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "scope": "Example Reader会员，不是模型调用额度。",
+      "per_model": [],
+      "manage_label": "Example Reader",
+      "manage_url": "https://example.com/read/",
+      "related_software_ids": [],
+      "verification_checked_at": "example:-90m",
+      "payment_status": "未知",
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器「个人娱乐」与「个人工作」配置只读 https://example.com/read/，均未登录",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "两个配置都未登录，会员与到期日尚未核验。",
+      "hidden": true,
+      "hidden_at": "2026-01-01T00:00:00+08:00",
+      "hidden_reason": "Example Reader与模型使用无关。"
+    },
+    {
+      "id": "example-biji",
+      "name": "Example Notes",
+      "vendor": "Example Notes Lab",
+      "account": "已登录（网页）",
+      "paying": false,
+      "plan": "会员与额度未核验",
+      "renewal_label": "未核验到期日",
+      "renewal_certainty": "官网笔记页已登录，但 /settings、/account、/vip 为 404；尚未在本机应用里找到会员页。",
+      "balance": {
+        "status": "未接入",
+        "value": null,
+        "unit": "额度",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "scope": "Example Notes会员，不是模型调用额度。",
+      "per_model": [],
+      "manage_label": "Example Notes",
+      "manage_url": "https://example.com/example-biji/note",
+      "related_software_ids": [
+        "example-biji"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": false,
+        "active": true,
+        "level": null,
+        "expires_at": null
+      },
+      "payment_status": "未知",
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例采集器 只读 https://example.com/example-biji/note（已登录）；/settings /account /vip 为 404",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "已确认网页登录，会员与额度仍待在本机应用或正确的账户页核验。",
+      "hidden": true,
+      "hidden_at": "2026-01-01T00:00:00+08:00",
+      "hidden_reason": "Example Notes与模型使用无关。"
+    },
+    {
+      "id": "example-jianying",
+      "name": "Example Editor",
+      "vendor": "Example Editor",
+      "account": null,
+      "paying": false,
+      "plan": "未登录",
+      "renewal_label": "—",
+      "renewal_certainty": "本机打开Example Editor后，首页显示「点击登录账户」，未见会员或到期信息。Example Dream CLI 登录不能证明该应用已登录。",
+      "balance": {
+        "status": "未接入",
+        "value": null,
+        "unit": null,
+        "as_of": null,
+        "note": "示例说明"
+      },
+      "scope": "Example Editor桌面会员，与Example Dream积分不是同一账户证明。",
+      "per_model": [],
+      "manage_label": "Example Editor",
+      "manage_url": "https://example.com/example-jianying/",
+      "related_software_ids": [
+        "example-jianying"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": false,
+        "active": null,
+        "level": null,
+        "expires_at": null
+      },
+      "payment_status": "未登录",
+      "quota_denominator": null,
+      "provenance": {
+        "source": "示例机器 本机只读打开Example Editor 1.0.0 首页，未见登录态",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "应用首页显示「点击登录账户」，会员与额度尚未在已登录状态下核验。",
+      "hidden": true,
+      "hidden_at": "2026-01-01T00:00:00+08:00",
+      "hidden_reason": "Example Editor末登录，且用户 2026-01-01 表示暂不需要。"
+    },
+    {
+      "id": "example-antigrav",
+      "name": "Example Cloud Example Antigravity",
+      "vendor": "Example Cloud",
+      "account": "example@example.com",
+      "paying": true,
+      "plan": "Example Cloud AI Pro（与 Example Cloud 账号共用订阅，独立 5 小时/周模型配额）",
+      "renewal_label": "每周限额重置：Gemini 12月8日 14:11、第三方模型 12月10日 16:34（北京时间）",
+      "renewal_certainty": "官方页面原样读取（自动采集）",
+      "balance": {
+        "status": "已核验",
+        "value": 84.5,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明",
+        "quote": "示例引用"
+      },
+      "scope": "Example Cloud Example Antigravity 桌面应用模型配额（5 小时窗口 / 周限额，含 Example Gemini 与第三方模型配额桶）。与 Example Gemini 网页用量分开计数。",
+      "per_model": [],
+      "manage_label": "Example Antigravity Plans",
+      "manage_url": "https://example.com/antigravity/docs/plans",
+      "related_software_ids": [
+        "example-antigrav"
+      ],
+      "verification_checked_at": "example:-90m",
+      "membership": {
+        "verified": true,
+        "active": true,
+        "level": "Example Cloud AI Pro",
+        "expires_at": null,
+        "renews_at": "2026-01-01T00:00:00+08:00",
+        "renews_label": "续订日期 2026年12月25日",
+        "date_semantics": "renews",
+        "auto_renew": true,
+        "auto_renew_checked_at": "example:-90m"
+      },
+      "quota_denominator": null,
+      "provenance": {
+        "source": "本机 agy CLI（--settings statusLine 只读采集），账号 example@example.com",
+        "checked_at": "example:-90m",
+        "read_only": true
+      },
+      "live_source_reason": "本轮规则未命中且该档不调兜底，保留 2026-01-01T00:00:00+08:00 的核验余额。 抓取失败：agy statusLine 未返回 quota JSON",
+      "usage_windows": [
+        {
+          "name": "Example Gemini 每周池",
+          "used_percent": 15.5,
+          "reset_label": "12月8日 14:11（北京时间）"
+        },
+        {
+          "name": "Example Gemini 5 小时池",
+          "used_percent": 0.0,
+          "reset_label": "12月5日 04:45（北京时间）"
+        },
+        {
+          "name": "第三方模型每周池",
+          "used_percent": 2.2,
+          "reset_label": "12月10日 16:34（北京时间）"
+        },
+        {
+          "name": "第三方模型 5 小时池",
+          "used_percent": 0.0,
+          "reset_label": "1月1日 08:00（北京时间）"
+        }
+      ],
+      "last_known_balance": {
+        "status": "历史记录",
+        "value": 56.6,
+        "unit": "百分比",
+        "as_of": "example:-90m",
+        "note": "示例说明"
+      },
+      "renewal_checked_at": "2026-01-01T00:00:00+08:00",
+      "renewal_tz_assumed": "Asia/Shanghai"
+    }
+  ],
+  "verified_at": "example:-90m",
+  "display_timezone": "America/Los_Angeles"
+}

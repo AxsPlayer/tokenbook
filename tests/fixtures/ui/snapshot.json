@@ -1,0 +1,1829 @@
+{
+  "schema": "model-management-snapshot/v1",
+  "captured_at": "example:-90m",
+  "captured_at_label": "2026-01-01 16:35 Asia/Shanghai",
+  "ledger_as_of": "2026-01-01",
+  "provenance": {
+    "kind": "example-readonly-snapshot",
+    "label": "示例文档 只读快照 · 不是实况",
+    "collections": {
+      "模型目录": "collection://eeeeeeee-eeee-4eee-8eee-00000000003b",
+      "调用通道": "collection://eeeeeeee-eeee-4eee-8eee-00000000003c",
+      "能力路由": "collection://eeeeeeee-eeee-4eee-8eee-00000000003d"
+    },
+    "method": "user-示例文档 MCP 只读：fetch schema、SQL 摘要与部分长字段、保存视图取路由默认关系、逐页 fetch 补齐通道与剩余模型。查询过程中 SQL/rows 额度用尽，后半段改为 view 与 fetch，未重试 SQL。全程无 示例文档 写入。",
+    "live_probe": false,
+    "host": "Example Grok box（非 示例机器）"
+  },
+  "honesty": {
+    "counts_basis": "按模型目录「策略」归入已接入 / 待授权 / 不可用，只统计本快照，不是今日在线数。已接入 = 可按请求核验调用；待授权 = 待授权；不可用 = 暂禁用。",
+    "never_live_green": true
+  },
+  "counts": {
+    "已接入": 10,
+    "待授权": 29,
+    "不可用": 4,
+    "未分类": 0
+  },
+  "machine": {
+    "name": "示例机器",
+    "spec": "示例机器 M5 Max 36GB",
+    "user": "example-user",
+    "machine_id_historical": "example-machine-1",
+    "status": "离线",
+    "status_label": "未核验 / 离线",
+    "status_reason": "此页只展示账本中的历史路径与工具链，尚未做本机现场探测，也不编造磁盘占用。",
+    "live_probe": false,
+    "weights": {
+      "root": "/opt/models/",
+      "dirs": [
+        "llm",
+        "tts",
+        "asr",
+        "image",
+        "video",
+        "music",
+        "vlm",
+        "hf-cache"
+      ],
+      "local_oss_policy": "暂时禁用，不调用",
+      "sizes": null,
+      "sizes_label": "未核验"
+    },
+    "toolchain": [
+      {
+        "capability": "文本",
+        "tool": "example-mlx-serve",
+        "historical_version": "1.0.0",
+        "status": "历史记录·待复核",
+        "channel_names": [
+          "MLX-Serve 本地CLI",
+          "MLX-Serve 本地API"
+        ]
+      },
+      {
+        "capability": "语音 / 识别 / 音乐（本地）",
+        "tool": "example-mlx-audio",
+        "historical_version": "1.0.0",
+        "status": "历史记录·待复核",
+        "channel_names": [
+          "example-mlx-audio 本地语音运行"
+        ]
+      },
+      {
+        "capability": "生图（本地）",
+        "tool": "example-mflux",
+        "historical_version": "1.0.0",
+        "status": "历史记录·待复核",
+        "channel_names": [
+          "example-mflux 生图本地运行"
+        ]
+      },
+      {
+        "capability": "视频（本地）",
+        "tool": "example-mlx-video / H3",
+        "historical_version": null,
+        "status": "历史记录·待复核",
+        "channel_names": []
+      }
+    ],
+    "notes": [
+      "本地开源权重策略：暂时禁用，不调用、不卸载、不删除。",
+      "不要安装 Ollama。",
+      "版本号来自 2026-01-01 前后的历史摘要与账本通道页，不是本机刚才探测到的。",
+      "本机实况页不扫描个人目录，不加载模型，也不显示编造的磁盘大小。"
+    ]
+  },
+  "login_groups": [
+    {
+      "id": "jimeng",
+      "name": "Example Dream",
+      "headline": "历史记录·待复核",
+      "live_verified": false,
+      "channels": [
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-000000000030",
+          "note": "dreamina-canvas 1.0.0；2026-01-01 登录「示例账户」。目录可列出，未做付费生成。"
+        },
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-000000000016",
+          "note": "example-novel 1.0.0；同日登录，并有便宜模型烟测记录。正式创作仍须另行授权。"
+        },
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-000000000013",
+          "note": "官方连接器未接入，账本状态为未登录。类型字段有意留空，避免伪称已是 MCP。"
+        }
+      ],
+      "notes": [
+        "画布 CLI 音频目录列出了 Example MiniMax Speech 2.8 Turbo 等 TTS 条目，账本状态为「已发现待验证 / 待授权」，不是「历史实测可用」。任务书另记画布 Example MiniMax TTS 执行路由尚未打通；本快照不另增模型行，也不把目录可列出当成已可生成。",
+        "不要把画布 CLI、短剧 CLI、Example Dream视觉 API、Example Volcano方舟与 Example LibTV 包装 ID 混用。"
+      ]
+    },
+    {
+      "id": "libtv",
+      "name": "Example LibTV",
+      "headline": "历史记录·待复核",
+      "live_verified": false,
+      "channels": [
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-00000000000c",
+          "note": "2026-01-01 doctor=ready，身份昵称「示例账户」，个人账号。账本未填写「当前可调用」，不以已连接冒充今日可生成。"
+        }
+      ],
+      "notes": [
+        "账本单独登记且标为「历史实测可用」的包装模型包括：Seedream 5.5、Seedance 2.5 Flash、Mureka V9。这仍是历史记录，须运行前复核。",
+        "Example MiniMax Speech 2.8 Turbo 出现在「Example LibTV 配音/音色活目录」中（speech-2.8-turbo），不是单独模型行；该目录为「已发现待验证 / 待授权」，证据写明未做付费试跑。",
+        "官方 libtv CLI 在上次核对时未安装；本工作台不安装、不补登。"
+      ]
+    },
+    {
+      "id": "example-devin-cli",
+      "name": "Example Devin",
+      "headline": "历史记录·待复核",
+      "live_verified": false,
+      "channels": [
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-000000000003",
+          "note": "历史 CLI 1.0.0；登录与 models 列表均为历史摘要。"
+        },
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-000000000002",
+          "note": "历史 CLI 1.0.0；工作材料外发另有硬门。"
+        },
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-00000000003e",
+          "note": "2026-01-01 只读查询 403 Unauthorized，正式云 MCP 历史认证失败。"
+        }
+      ],
+      "notes": [
+        "另有历史记录（待复核，非本机探测）：Example Devin Desktop 1.0.0 曾可在本机使用。账本通道页登记的是 CLI 版本。",
+        "GPT / Codex 在账本中为待登录；Example Codex CLI 记在云端环境 box，不是 示例机器。"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "Example DeepSeek",
+      "headline": "历史记录·待复核",
+      "live_verified": false,
+      "channels": [
+        {
+          "channel_id": "eeeeeeee-eeee-4eee-8eee-000000000007",
+          "note": "Harness 1.0.0；默认型号 pin deepseek-official/deepseek-flash。2026-01-01 历史登录核验，今日未复核。"
+        }
+      ],
+      "notes": [
+        "不走 Example Devin 的 Example DeepSeek 通道；消耗官方 API 余额。历史登录不等于今日在线。"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000001",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000012c",
+      "name": "Claude Opus 5.5 Max",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "经Example Devin及模型服务条款；用途、权限与商用限制待任务核验，不推定权限。",
+      "evidence": "示例用户提供的此前核验摘要：2026-01-01 models列出／特定视觉用途skill已pin该ID。本次不修改skill；不是所有任务通用升级。仅封面内页／分镜方案，不声称能直接生成位图视频；未证明今日生成可用。",
+      "config": "模型ID：claude-opus-5-5-max；已有高难度视觉方案用途pin",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000002",
+        "eeeeeeee-eeee-4eee-8eee-000000000003"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000004",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000012d",
+      "name": "Claude Opus 5.5 Medium",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "经Example Devin及模型服务条款；用途、权限与商用限制待任务核验，不推定权限。",
+      "evidence": "示例用户提供的2026-11-16此前models列表摘要列出该ID；不表示已做生成实测，更不是今日在线。复杂推理／有证据对标归因的默认候选；CLI须--model完整ID。",
+      "config": "模型ID：claude-opus-5-5-medium；默认经Example Devin，不是唯一潜在通道",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000002",
+        "eeeeeeee-eeee-4eee-8eee-000000000003"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000005",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000012e",
+      "name": "Claude Sonnet 5.5 Medium",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "经Example Devin及模型服务条款；用途、权限与商用限制待任务核验。",
+      "evidence": "示例用户提供的2026-11-16此前models列表摘要列出该ID；仅可选候选，不表示均已生成实测或今日在线。替代使用前核验任务适配、费用和授权；CLI须--model完整ID。",
+      "config": "模型ID：claude-sonnet-5-5-medium；经Example Devin候选",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000002",
+        "eeeeeeee-eeee-4eee-8eee-000000000003"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000006",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000012f",
+      "name": "Example DeepSeek V4.1 Flash",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "官方API服务条款及用途限制待运行前核对；不等同开源权重许可证。",
+      "evidence": "示例用户提供的2026-11-14历史摘要：Harness 1.0.01已安装并完成登录核验；默认型号为该ID。历史登录不等于今日在线或生成实测；不经Example Devin的Example DeepSeek通道；消耗官方API余额。",
+      "config": "模型ID：deepseek-official/deepseek-flash；Example DeepSeek官方Harness默认；非本地权重",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000007"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000008",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000130",
+      "name": "Example Fish Drama 3 3bit",
+      "source": "本地权重",
+      "run_status": "历史实测可用",
+      "policy": "暂禁用",
+      "bucket": "不可用",
+      "capabilities": [
+        "语音合成"
+      ],
+      "size_gb": 18,
+      "verified_on": "2026-01-01",
+      "license": "此前摘要：Example Fish Community License，商用另需授权；语音克隆还须核对本人同意及适用条款。",
+      "evidence": "示例用户提供的2026-11-13此前核验摘要：约18GB，本地包历史实测可用；模型根 /opt/models/。不是今日测试；现暂不调用，不卸载、不删除。",
+      "config": "3bit；example-mlx-audio；示例机器 M5 Max 36GB",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000009"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000027",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000131",
+      "name": "GPT（具体型号待核验）",
+      "source": "云API",
+      "run_status": "未接入",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "待接入后核对官方服务条款；当前不声称有API权限。",
+      "evidence": "示例用户提供的2026-11-14历史摘要：Example Codex CLI只在云端环境box安装，未登录；不在另一台机器或示例机器。日期仅指CLI安装快照，不代表GPT模型验证。登录、型号、费用与隐私边界打通前不可执行。",
+      "config": "预期默认经Example Codex CLI；具体型号、模型ID与权限均未核验",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000028"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000000a",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000132",
+      "name": "Higgs Audio v3 TTS 4B",
+      "source": "本地权重",
+      "run_status": "历史实测可用",
+      "policy": "暂禁用",
+      "bucket": "不可用",
+      "capabilities": [
+        "语音合成"
+      ],
+      "size_gb": 8.7,
+      "verified_on": "2026-01-01",
+      "license": "此前摘要：Higgs Creator Use Grant；按要求披露AI音频；禁止非自愿克隆。使用前复核原条款。",
+      "evidence": "示例用户提供的2026-11-13此前核验摘要：约8.7GB，本地包历史实测可用；示例机器，根 /opt/models/。不是今日测试；现暂不调用，不卸载、不删除。",
+      "config": "4B；example-mlx-audio；量化未给出不推定",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000009"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000000b",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000133",
+      "name": "Example LibTV · ElevenMusic V3",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "音乐"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可或版权文本；短剧/对外配乐商用待核，不可视为已获商用许可。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models nodeType=audio，以及 query=music；get_model（query「ElevenMusic V3」）。目录描述为智能/高质量音乐生成。这是音乐模型，不是 TTS。未做付费试跑。",
+      "config": "Example LibTV displayName：ElevenMusic V3；modelId/modelKey：vocal-music。get_model：audio；duration 可选 Auto 或 30000–300000毫秒（默认30000）；instrumental 默认开启；count 固定1。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000000d",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000134",
+      "name": "Example LibTV · Mureka V8",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "音乐"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可或版权文本；短剧/对外配乐商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models nodeType=audio。未做付费试跑。",
+      "config": "Example LibTV displayName：Mureka V8；modelId/modelKey：mureka-8。本次未单独 get_model；能力以活目录描述为准：智能音乐生成，兼具多元风格与自然人声。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000000e",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000135",
+      "name": "Example LibTV · Mureka V9",
+      "source": "云API",
+      "run_status": "历史实测可用",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "音乐"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可或版权文本；短剧/对外配乐商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models nodeType=audio 与 get_model（query「Mureka V9」）。目录描述为智能音乐生成，兼具多元风格与自然人声。2026-01-01（America/Los_Angeles）已在 Example LibTV 项目「模型管理-接口试跑-2026-01-01」用 generation_submit 实测纯配乐通路：instrumental=1、count=1，任务成功；接口无时长参数，实际输出约 167.97 秒立体声 MP3（44.1kHz）。这只验证 Example LibTV 包装 ID mureka-9。正式生成仍须按请求调用。",
+      "config": "Example LibTV displayName：Mureka V9；modelId/modelKey：mureka-9。get_model：audio；instrumental 默认开启；count 固定1；prompt 最长1024。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000000f",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000136",
+      "name": "Example LibTV · Mureka V9.5（歌曲参考音色）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "音乐"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可文本；商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models 与 get_model（query「Mureka V9.5」）。不可把它当成通用配乐或 TTS 主通道。未做付费试跑。",
+      "config": "Example LibTV displayName：Mureka V9.5；modelId/modelKey：mureka-9.5。get_model 仅见 instrumental/count 等基础参数。目录说明：生成供 Mureka 创作歌曲时参考的人声音色，帮助控制演唱声音。不是独立配乐主模型。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000010",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000137",
+      "name": "Example LibTV · Seed Audio 1.0",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "音乐",
+        "语音合成"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可文本；商用待核。不可直接套用Example Dream或方舟条款。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models 与 get_model（query「Seed Audio 1.0」）。这是多模态音频模型，既不能只登记成 TTS，也不能只当纯配乐默认。未做付费试跑。",
+      "config": "Example LibTV displayName：Seed Audio 1.0；modelId/modelKey：seed-audio-1.0。get_model：多语言、采样率、格式、speed/pitch/vol，以及 force_instrumental 默认开启。目录描述：多模态音频生成，支持人声、音效、音乐一体化创作。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000011",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000138",
+      "name": "Example LibTV · Seedance 2.5",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可文本；短剧商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models 与 get_model（query「Seedance 2.5」）。目录描述为全能参考、30s音画同步。未做付费试跑，不得按请求直接生成。",
+      "config": "Example LibTV displayName：Seedance 2.5；modelId/modelKey：star-video2.5。get_model：时长4–30秒（默认5）；分辨率480p/720p/1080p/4k（默认720p）；可开关声音；支持文生视频及首帧/首尾帧等模式。这是 Example LibTV 包装 ID，不是方舟官方 ID doubao-seedance-2-5-260628。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000014",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000139",
+      "name": "Example LibTV · Seedance 2.5 Flash",
+      "source": "云API",
+      "run_status": "历史实测可用",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可文本；短剧商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models 与 get_model（query「Seedance 2.5 Flash」）。目录描述为高性价比、多模态参考与音画同步。2026-01-01（America/Los_Angeles）已在 Example LibTV 项目「模型管理-接口试跑-2026-01-01」用 generate_video 实测文生视频通路：480p、16:9、4秒、count=1，任务成功，成片约 4.064 秒、854×480、有音轨。这只验证 Example LibTV 包装 ID star-video2.5-flash，不代表方舟官方 ID 或 Seedance 2.5 非 Flash 已实测。正式生成仍须按请求调用。",
+      "config": "Example LibTV displayName：Seedance 2.5 Flash；modelId/modelKey：star-video2.5-flash。get_model：时长4–30秒；分辨率仅480p/720p（默认720p），未见1080p/4k枚举。这是 Example LibTV 包装 ID，不是方舟官方 ID doubao-seedance-2-5-flash-261115。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000018",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000013a",
+      "name": "Example LibTV · Seedream 4.6（jimeng-4.6）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可文本；短剧商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models 与 get_model（query「Seedream 4.6」）。目录描述为提升人像一致性、平面设计效果。未做付费试跑。",
+      "config": "Example LibTV displayName：Seedream 4.6；modelId/modelKey：jimeng-4.6。get_model：prompt 最长800；quality 2K/4K（默认2K）。这是 Example LibTV 包装 ID，不可与Example DreamAI官方 req_key=jimeng_seedream46_cvtob 写成同一条。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000019",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000013b",
+      "name": "Example LibTV · Seedream 5.5",
+      "source": "云API",
+      "run_status": "历史实测可用",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可文本；与官方Example Dream/方舟条款不可直接等同。短剧商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models 与 get_model（query「Seedream 5.5」）。2026-01-01（America/Los_Angeles）已在 Example LibTV 项目「模型管理-接口试跑-2026-01-01」用 generation_submit 实测文生图通路：quality 1.5K、16:9、count=1，任务成功，实际输出 2048×1152 PNG。这只验证 Example LibTV 包装 ID doubao-seedream-5-5，不代表方舟官方 ID 已接入。正式生成仍须按请求调用。",
+      "config": "Example LibTV displayName：Seedream 5.5；modelId/modelKey：doubao-seedream-5-5。get_model 可见能力：文生图；quality 1.5K/2K（默认2K）；多种画幅；background auto/opaque/transparent。这是 Example LibTV 包装 ID，不是方舟官方 ID doubao-seedream-5-5-261028。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000029",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000013c",
+      "name": "Example LibTV 生图活目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 活目录未给出许可证或商用授权文本；短剧/对外商用待核，不可视为已获商用许可。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models action=search、nodeType=image。这是连接器活目录，不是付费生成实测。其中 doubao-seedream-、jimeng-4.6、seedream- 是 Example LibTV 包装入口，须与官方Example Dream/方舟模型分行登记，不可合并为同一条。",
+      "config": "通道包装 modelId（search_models nodeType=image，共34条）：kling-image-4.0；lib-prism；lib-image-2.6-a；lib-image-2.6-s；lib-image-2.5-s；minimax-h3-image；minimax-h3-image-hs；flux-3-image；lib-image-2.5-f；nebula-ultra；lib-image-2；nebula-2-flash；nebula-2.1；doubao-seedream-5-5；doubao-seedream-5-0-pro；qwen-image-3；jimeng-4.6；seedream-5；seedream-4.5；mj-v8.2；mj-v8.1；mj-v7；mj-niji7；z-image；nebula-core；qwen；qwen-edit；orbit-2-image；seedream-4；flux-2-pro；flux-2-flex；flux-1；image-editor；image-editor-pro。以上为 Example LibTV 目录 ID，不等于Example Volcano方舟或Example Dream官方 API 的 Model ID。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000002a",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000013d",
+      "name": "Example LibTV 视频活目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 活目录未给出许可证或商用授权文本；短剧商用待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models action=search、nodeType=video。其中 star-video2.5*、seedance-、doubao-seedance-、omnihuman-1.5 是 Example LibTV 包装入口，须与官方方舟/Example DreamAI接口分行登记。未做付费试跑。",
+      "config": "通道包装 modelId（search_models nodeType=video，共49条）：lib-cinema；star-video2.5；star-video2.5-draft；star-video2.5-flash；star-video2；star-video2-fast；star-video2-mini；wanx3.0-prime；wanx3.0；kling-v4；kling-v4-flash；vidu-q4；happy-horse-1.1；happy-horse-1；minimax-h3-hs；Example MiniMax-Hailuo-H3-Max；Example MiniMax-Hailuo-H3；kling-v3-omni；kling-v3-turbo；kling-video-o3；wanx2.7-video；kling-video-o1；scene-2；scene-2-ultra；motion-3.1-rapid；motion-3.1-lite；motion-3.1；wanxiang-v2-6；Example MiniMax-Hailuo-2.3-Fast；Example MiniMax-Hailuo-2.3；seedance-1.5-pro；doubao-seedance-pro；doubao-seedance-lite；kling-v2-6；kling-v3-motion-control；midjourney-video；Example MiniMax-Hailuo-o2；viduq2；viduq2-pro；viduq2-turbo；viduq3-pro；omnihuman-1.5；kling-v2-5-turbo-pro；kling-2.1；wanxiang-plus；wanxiang-preview；pixverse-v5.5；pixverse-v5；motion-3-prime；motion-3-rapid。以上不等于方舟或Example Dream官方 Model ID。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000002b",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000013e",
+      "name": "Example LibTV 配音/音色活目录（非音乐）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "语音合成"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "Example LibTV 未给出许可文本；声音设计/配音商用与肖像、音色授权待核。",
+      "evidence": "来源：2026-01-01 Example LibTV search_models nodeType=audio。get_capabilities 写明配音、音乐或其他音频任务可用性由当前模型目录决定。这些是 TTS/音色设计，不得冒充音乐或配乐接口。本地开源 TTS 仍暂禁用，不在本条。未做付费试跑。",
+      "config": "search_models nodeType=audio 中的非音乐条目：minimax-voice-design（Example MiniMax voice design，文字描述设计音色）；speech-2.8-hd（Minimax-speech-2.8-hd，TTS）；speech-2.8-turbo（Minimax-speech-2.8-turbo，TTS）；vocal-v3（Eleven V3，TTS）。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000001b",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000013f",
+      "name": "Qwen-Image 2.1 example-mflux Q4",
+      "source": "本地权重",
+      "run_status": "历史实测可用",
+      "policy": "暂禁用",
+      "bucket": "不可用",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": 9.9,
+      "verified_on": "2026-01-01",
+      "license": "此前摘要：research license，商用另需授权；使用前复核原条款。",
+      "evidence": "示例用户提供的2026-11-13此前核验摘要：约9.9GB，本地包历史实测可用；模型根 /opt/models/。不是今日测试；现暂不调用，不卸载、不删除。",
+      "config": "Q4；example-mflux；示例机器 M5 Max 36GB",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": null,
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000001d",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000140",
+      "name": "Qwen3-ASR-1.7B-8bit",
+      "source": "本地权重",
+      "run_status": "历史实测可用",
+      "policy": "暂禁用",
+      "bucket": "不可用",
+      "capabilities": [
+        "语音识别"
+      ],
+      "size_gb": 2.3,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验；使用前核对原许可证，不能据名称推定商用权限。",
+      "evidence": "示例用户提供的2026-11-13此前核验摘要：约2.3GB，本地包历史实测可用；模型根 /opt/models/。本次仅建档，未读取电脑或实时运行。现暂不调用，不卸载、不删除。",
+      "config": "8bit；MLX-Serve；示例机器 M5 Max 36GB",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001e",
+        "eeeeeeee-eeee-4eee-8eee-00000000001f"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000002c",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000141",
+      "name": "Example DreamAI视觉API · 其他图像能力（文档有，标识未逐条核完）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "适用《Example DreamAI服务专用条款》；短剧商用待核。",
+      "evidence": "来源：2026-01-01 可达核验文档库目录 https://example.com/docs/docs/jimeng-ai 与产品概览 https://example.com/docs/docs/jimeng-ai/product-overview?lang=zh 。概览功能表偏旧，以各接口文档为准。未接入、未试跑。",
+      "config": "文档库仍列出但本次未逐条抓取 req_key 的能力：Example Dream文生图3.0、图生图3.0智能参考、文生图2.1、交互编辑 inpainting、智能扩图 outpainting、智能超清、素材提取等。不编造未核验的 req_key。调用前须再打开对应接口文档确认标识。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000020",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000142",
+      "name": "Example DreamAI视觉API · 图片生成4.0",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "适用《Example DreamAI服务专用条款》；短剧商用待核。条款要点见「Example DreamAI视觉API · 图片生成4.6」条目，使用前读原文。",
+      "evidence": "来源：2026-01-01 可达核验 https://example.com/docs/docs/jimeng-ai/jimeng-ai-image-generation-40-interface-documentation?lang=zh 。未接入、未试跑。",
+      "config": "官方 req_key：jimeng_t2i_v40。同一视觉开放平台：POST https://example.com/visual ，Action=CVSync2AsyncSubmitTask，Version=2026-01-01。文档：文生图、图像编辑及多图组合；最多10张输入；最多输出15张减去输入数；支持至4K。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000021",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000143",
+      "name": "Example DreamAI视觉API · 图片生成4.6",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "适用《Example DreamAI服务专用条款》（https://example.com/docs/docs/jimeng-ai/jimeng-ai-service-special-terms?lang=zh ，发布/生效2025-04-17）：生成内容可由客户在合法合规范围内自行维护和使用，但不保证独特、不能据此排斥其他用户类似结果；集成对外产品须突出显示「由Example DreamAI提供技术支持」并链接 https://example.com/dream；不得删除深度合成标识；服务许可表述含中国大陆、非排他、可撤销等限制。短剧商用是否合适仍待核，不是一揽子免版权授权。",
+      "evidence": "来源：2026-01-01 可达核验 https://example.com/docs/docs/jimeng-ai/jimeng-ai-image-generation-46-interface-documentation?lang=zh 及产品介绍页。未接入、未试跑。",
+      "config": "官方服务标识 req_key：jimeng_seedream46_cvtob。接口：POST https://example.com/visual ，Action=CVSync2AsyncSubmitTask，Version=2026-01-01。能力：Example Dream同源生图，基于 Seedream4.0 训练，文档聚焦人像写真、平面设计、风格化；最多14张输入图；可1K–4K。这不是 Example LibTV 的 jimeng-4.6，也不是方舟 doubao-seedream-*。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000022",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000144",
+      "name": "Example DreamAI视觉API · 文生图3.1",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "适用《Example DreamAI服务专用条款》；短剧商用待核。",
+      "evidence": "来源：2026-01-01 可达核验 https://example.com/docs/docs/jimeng-ai/dream-text-to-image31-interface-documentation?lang=zh 。未接入、未试跑。",
+      "config": "官方 req_key：jimeng_t2i_v31。同一视觉开放平台提交/查询任务。文档：同源文生图；默认约1328×1328，可到2K推荐档。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000002d",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000145",
+      "name": "Example DreamAI视觉API · 视频3.0（下线中）及其他视频能力",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "适用《Example DreamAI服务专用条款》；短剧商用待核。下线中接口不可当作稳定可调用默认。",
+      "evidence": "来源：2026-01-01 可达核验 https://example.com/docs/docs/jimeng-ai 与 https://example.com/docs/docs/jimeng-ai/product-overview?lang=zh 。产品概览功能表仍写视频3.0，但各视频3.0文档标题已标下线中，以文档标题为准。当前官方可开发者调用的新视频模型见方舟 Seedance，不要与本条混淆。未接入、未试跑。",
+      "config": "文档库仍列出但明确标注「下线中」：Example DreamAI-视频生成3.0 Pro、3.0（含720P/1080P接口）。仍在目录中、本次未逐条核验调用标识的能力：动作模仿、动作模仿2.0、OmniHuman1.5、OmniHuman2.0、视频翻译2.0、数字人快速模式。不编造未核验的模型 ID 或 req_key。新视频生成不要默认走已标注下线的 3.0/3.0 Pro。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000002e",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000146",
+      "name": "Example DreamC端「音乐生成」产品入口（无已核实API模型ID）",
+      "source": "云API",
+      "run_status": "未接入",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "音乐"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "产品页未给出可核验的短剧商用许可文本；待核。不可把C端积分套餐当成已开放的开发者音乐 API。",
+      "evidence": "来源：2026-01-01 可达核验 https://example.com/dream/ 与创作台导航（https://example.com/dream/ai-tool/home/?type=video 可见「音乐生成」「音频生成」分列），以及落地页 https://example.com/dream 。Example DreamAI企业API文档库未列出音乐接口。缺口：无已核实的Example Dream官方音乐开发者模型 ID。",
+      "config": "产品入口可见「音乐生成」导航，但本次未登录创作台，无法核验产品内具体音乐模型名或开发者 Model ID。官方会员说明写明：API 服务须单独购买额度，与会员积分不通用；部分无限生成不支持 CLI/MCP。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000002f",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000147",
+      "name": "Example Dream画布 CLI 生图目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验证件或商用条款，不编造许可结论；商用须再读Example Dream官方条款后另核。",
+      "evidence": "2026-01-01 America/Los_Angeles 在 示例机器 用已登录的 dreamina-canvas 1.0.0 列出；账号「示例账户」。只验证目录可列出，未做付费生成，故不是「历史实测可用」。",
+      "config": "dreamina-canvas model list --type image，共17条。展示名 | modelId | aliases：Seedream 5.0 Flash | high_aes_general_v50_flash | 5.0flash；Example Dream ImageMax 1.0 | jimeng_smart_image_v1；Anycook 1.0 | jm_image_model_anycook；图片模型 N-Pro | jm_image_model_gg_bp | N-Pro；图片模型 N-2.1 | jm_image_model_gg_bp_21 | N-2.1；图片模型 Image 2.5 Flash | jm_image_model_lib_f | Image2.5Flash；图片模型 Image 2.5 Pro | jm_image_model_lib_s | Image2.5Pro；图片模型 Image 2 | jm_image_model_oa_it | Image2；图片美学模型 V8.2 | jm_image_model_yc_mj82 | aesthetic8.2；Seedream 4.0 | seedream_4.0 | 4.0；Seedream 4.1 | seedream_4.1 | 4.1；Seedream 4.5 | seedream_4.5 | 4.5；Seedream 4.6 | seedream_4.6 | 4.6；Seedream 4.7 | seedream_4.7 | 4.7；Seedream 5.0 Lite | seedream_5.0_lite | 5.0lite；Seedream 5.0 Pro | seedream_5.0_pro | 5.0pro；Seedream 5.5 | seedream_5.5 | 5.5。这些是画布 CLI ID，不可与方舟官方 ID、Example Dream视觉 req_key、Example LibTV 包装 ID 或短剧 CLI ID 混用。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000030"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000031",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000148",
+      "name": "Example Dream画布 CLI 视频目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验证件或商用条款，不编造许可结论；商用须再读Example Dream官方条款后另核。",
+      "evidence": "2026-01-01 America/Los_Angeles 在 示例机器 用已登录的 dreamina-canvas 1.0.0 列出；账号「示例账户」。只验证目录可列出，未做付费生成，故不是「历史实测可用」。",
+      "config": "dreamina-canvas model list --type video，共13条。展示名 | modelId | aliases：Vidu Q2 | dreamina_vidu_q2；Vidu Q3 | dreamina_vidu_q3；HappyHorse 1.0 | happyhorse_1.0；HappyHorse 1.1 | happyhorse_1.1 | happyhorse1.1；Example Dream Seedance 2.0 Fast VIP | seedance_2.0_fast_vip | seedance2.0fast_vip；Example Dream Seedance 2.0 mini | seedance_2.0_mini | seedance2.0mini；Example Dream Seedance 2.0 VIP | seedance_2.0_vip | seedance2.0_vip；Example Dream Seedance 2.5 | seedance_2.5 | seedance2.5；Example Dream Seedance 2.5 (样片模式) | seedance_2.5_draft | seedance2.5draft；Example Dream Seedance 2.5 Flash | seedance_2.5_flash | seedance2.5_flash；Example Dream Seedance 1.0 Fast | seedance_pro_fast | seedance_1.0_fast, seedance1.0fast；Wan 3.0 | wan_3.0 | wan3.0；Wan 3.0 Prime | wan_3.0_prime。这些是画布 CLI ID，不可与方舟官方 ID、Example LibTV 包装 ID 或短剧 CLI ID 混用。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000030"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000032",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000149",
+      "name": "Example Dream画布 CLI 音频目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "语音合成",
+        "音乐"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验证件或商用条款，不编造许可结论；商用须再读Example Dream官方条款后另核。",
+      "evidence": "2026-01-01 America/Los_Angeles 在 示例机器 用已登录的 dreamina-canvas 1.0.0 列出；账号「示例账户」。只验证目录可列出，未做付费生成，故不是「历史实测可用」。",
+      "config": "dreamina-canvas model list --type audio，共7条。展示名 | modelId：Seed TTS | legacy_tts；Example MiniMax Speech 2.6 HD | minimax_speech_2.6_hd；Example MiniMax Speech 2.6 Turbo | minimax_speech_2.6_turbo；Example MiniMax Speech 2.8 HD | minimax_speech_2.8_hd；Example MiniMax Speech 2.8 Turbo | minimax_speech_2.8_turbo；SeedAudio 1.0 | seed_audio_v1；SeedMusic 1.0 Preview | seed_music_1.0。其中 SeedMusic 为音乐生成，其余为语音/配音类；不可用 TTS 冒充配乐。这些是画布 CLI ID，不可与方舟、豆包音乐或 Example LibTV 包装 ID 混用。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000030"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000015",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000014a",
+      "name": "Example Dream短剧 CLI · Seedance 2.5 Flash",
+      "source": "云API",
+      "run_status": "历史实测可用",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "未核验，不要默认当商用可用。",
+      "evidence": "2026-01-01 用 example-novel generate-video 在 示例机器 实测成功，实扣 35 积分，输出 854×480 H.264+AAC，时长约 5.06 秒。此 modelId 不可与画布 CLI、方舟官方 ID、Example LibTV 包装 ID 混用。",
+      "config": "modelId Seedance_2.5_flash；试跑 5 秒、480p、16:9",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000016"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000023",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000014b",
+      "name": "Example Dream短剧 CLI · Seedream 5.0 Flash",
+      "source": "云API",
+      "run_status": "历史实测可用",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "未核验，不要默认当商用可用。",
+      "evidence": "2026-01-01 用 example-novel generate-image 在 示例机器 实测成功，实扣 3 积分，输出 2848×1600 PNG。此 modelId 不可与画布 CLI、方舟官方 ID、Example LibTV 包装 ID 混用。",
+      "config": "modelId seedream_5.0_flash；试跑 2K、16:9、1 张",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000016"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000025",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000014c",
+      "name": "Example Dream短剧 CLI · 标准生成（qwen_tts）",
+      "source": "云API",
+      "run_status": "历史实测可用",
+      "policy": "可按请求核验调用",
+      "bucket": "已接入",
+      "capabilities": [
+        "语音合成"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "未核验，不要默认当商用可用。",
+      "evidence": "2026-01-01 用 example-novel generate-audio 在 示例机器 实测成功，实扣 5 积分，输出 24kHz 单声道 WAV，时长约 5.58 秒。这是语音合成，不是音乐模型。modelId 不可与画布 CLI、方舟官方 ID、Example LibTV 包装 ID 混用。",
+      "config": "modelId qwen_tts；短句文本试跑",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000016"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000033",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000014d",
+      "name": "Example Dream短剧 CLI 剧本模型目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验证件或商用条款，不编造许可结论；短剧商用须再读Example Dream官方条款后另核。",
+      "evidence": "2026-01-01 America/Los_Angeles 在 示例机器 用已登录的 example-novel 1.0.0 列出；账号「示例账户」，个人空间。只验证目录可列出，未做付费生成或写剧本实测，故不是「历史实测可用」。",
+      "config": "example-novel model list --type text，共6条，scene=web_novel_script。展示名 | modelId | 目录默认：DreamScript | script_bird | isDefault=true；GLM 5.2 | glm52；Minimax 2.7 | minimax_2.7；Doubao-Seed-2.0-lite | doubao_seed_2.0_lite；观星语言模型 2.5 pro | guanxing_language_model_2.5_pro；观星语言模型3.5 flash | guanxing_language_model_3.5_flash。这些是短剧 CLI 剧本模型 ID，不是画布生成模型，也不可与方舟或其他文本通道 ID 混用。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000016"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000034",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000014e",
+      "name": "Example Dream短剧 CLI 生图目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验证件或商用条款，不编造许可结论；短剧商用须再读Example Dream官方条款后另核。",
+      "evidence": "2026-01-01 America/Los_Angeles 在 示例机器 用已登录的 example-novel 1.0.0 列出；账号「示例账户」，个人空间。只验证目录可列出，未做付费生成，故不是「历史实测可用」。",
+      "config": "example-novel model list --type image，共19条，scene=web_novel_canvas。展示名 | modelId：智能图片V2.5 Pro | gpt_image_2_5_sunburst；智能图片V2.5 Fast | gpt_image_2_5_flare；智能图片V2 | gpt_image_2；旗舰生图模型 V2-Pro | nova_pro；旗舰生图模型 V2.1-Flash | nova2_1；旗舰生图模型 V2-Flash | nova2；图片美学模型 V8.2 | ali_midjourney_8_2；Seedream 5.5 | seedream_5.5；Seedream 5.0 Pro | seedream_5.0_pro；Seedream 5.0 Flash | seedream_5.0_flash；Seedream 5.0 Lite | seedream_5.0；Seedream 4.5 | seedream_4.5；Seedream 4.1 | seedream_4.1；Seedream 4.0 | seedream_4；Qwen Image 3.0 Pro | qwen_image_3.0_pro；Qwen Image 3.0 | qwen_image_3.0；Anycook影视版 | AnyDream_2.0；Anycook标准版 | anycook_1_standard；Anycook创意版 | anycook_1_creative。同名条目与画布 CLI 的 modelId 可能不同（例如画布 Seedream 5.0 Flash 为 high_aes_general_v50_flash，短剧为 seedream_5.0_flash），不得混用或自行合并。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000016"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000035",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000014f",
+      "name": "Example Dream短剧 CLI 视频目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验证件或商用条款，不编造许可结论；短剧商用须再读Example Dream官方条款后另核。",
+      "evidence": "2026-01-01 America/Los_Angeles 在 示例机器 用已登录的 example-novel 1.0.0 列出；账号「示例账户」，个人空间。只验证目录可列出，未做付费生成，故不是「历史实测可用」。",
+      "config": "example-novel model list --type video，共8条，scene=web_novel_canvas。展示名 | modelId | 目录默认：Example Dream Seedance 2.5 Flash | Seedance_2.5_flash；Example Dream Seedance 2.5 (样片模式) | Seedance_2.5_draft；Example Dream Seedance 2.5 | Seedance_2.5；Example Dream Seedance 2.0 Fast VIP | seedance2.0_fast_vision | isDefault=true；Example Dream Seedance 2.0 VIP | seedance2.0_vision；Example Dream Seedance 2.0 mini | Seedance_2.0_mini；Wan 3.0 | wan3.0；HappyHorse 1.1 | happyhorse-1.1。大小写与画布 CLI ID 不完全相同（例如画布 seedance_2.5_flash，短剧 Seedance_2.5_flash），不得混用。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000016"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000036",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000150",
+      "name": "Example Dream短剧 CLI 音频目录（2026-11-19）",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "语音合成"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "本次未核验证件或商用条款，不编造许可结论；短剧商用须再读Example Dream官方条款后另核。",
+      "evidence": "2026-01-01 America/Los_Angeles 在 示例机器 用已登录的 example-novel 1.0.0 列出；账号「示例账户」，个人空间。只验证目录可列出，未做付费生成，故不是「历史实测可用」。",
+      "config": "example-novel model list --type audio，共2条，scene=web_novel_canvas。展示名 | modelId：SeedAudio 1.0 | seed_audio；标准生成 | qwen_tts。短剧目录本次未列出独立音乐模型。这些是短剧 CLI ID，不可与画布 CLI（如 seed_audio_v1）、豆包音乐或 Example LibTV 包装 ID 混用；不可用 TTS 冒充配乐。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000016"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000037",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000151",
+      "name": "Example Volcano引擎 · 豆包音乐大模型",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "音乐"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "文档提示简单短音乐可能触发版权校验（错误码 50000001）。专用条款与商用版权范围待核，不能把「可生成 BGM」写成已确认短剧商用许可。",
+      "evidence": "来源：2026-01-01 可达核验 https://example.com/docs/docs/audio-video-understanding-and-processing/product-overview-1?lang=zh 与 https://example.com/docs/docs/audio-video-understanding-and-processing/generate-pure-music-1?lang=zh 。Example DreamAI文档库（docs/jimeng-ai）未列出音乐/配乐开发者接口；本条是Example Volcano引擎另一产品，登记在同一待接入通道下但来源必须写清。未接入、未试跑。不可用 TTS 冒充本能力。",
+      "config": "产品线：音视频理解与处理 / 豆包音乐，不是Example DreamAI文档库中的接口。纯音乐：Action=GenBGM 或 GenBGMForTime，Version=2026-01-01，默认 Version v5.0，时长文档为30–120秒。人声歌曲：Action=GenSongV4 或 GenSongForTime，ModelVersion 可选 v4.0/v4.3/v5.0。查询：Action=QuerySong。入口 https://example.com/open 。另有歌词生成接口。方舟模型列表本次未将音乐生成列为独立 Model ID。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000026",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000152",
+      "name": "Example Volcano方舟 · Doubao Seedance 2.0/1.0 系列",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "官方列表未单独给出短剧商用许可声明；即将下线型号不可当长期默认；商用待核。",
+      "evidence": "来源：2026-01-01 https://example.com/docs/docs/ark/model-list 。与 Example LibTV 的 star-video2 / seedance-1.5-pro 等包装 ID 分行登记。未接入、未试跑。",
+      "config": "官方 Model ID：doubao-seedance-2-0-260128（最长约15秒，含1080p/4K）；doubao-seedance-2-0-fast-260128（480p/720p，约4–15秒）；doubao-seedance-2-0-mini-260615（480p/720p，约4–15秒）；doubao-seedance-1-0-pro-250528（即将下线，2–12秒，480p–1080p）；doubao-seedance-1-0-pro-fast-251015（即将下线，首帧/文生视频）。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000012",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000153",
+      "name": "Example Volcano方舟 · Doubao Seedance 2.5",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "官方列表未单独给出短剧商用许可声明；商用/版权待核。",
+      "evidence": "来源：2026-01-01 https://example.com/docs/docs/ark/model-list 。未接入、未试跑，不得按请求直接生成。",
+      "config": "官方 Model ID：doubao-seedance-2-5-260628。能力：全模态参考、参考生视频、编辑、延长、首尾帧、首帧、文生视频。输出：480p/720p（8bit）、1080p/4K（10bit）；24fps；时长4–30秒；mp4/mov。入口为方舟 Video Generation API，不是 Example LibTV 的 star-video2.5。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000017",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000154",
+      "name": "Example Volcano方舟 · Doubao Seedance 2.5 Flash",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "视频"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "官方列表未单独给出短剧商用许可声明；商用/版权待核。",
+      "evidence": "来源：2026-01-01 https://example.com/docs/docs/ark/model-list 及发布说明页。未接入、未试跑。",
+      "config": "官方 Model ID：doubao-seedance-2-5-flash-261115。能力：全模态参考、参考、编辑、延长、首尾帧、首帧、文生视频。分辨率文档为480p/720p（8bit）；24fps；时长4–30秒；mp4/mov。不是 Example LibTV 的 star-video2.5-flash。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000024",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000155",
+      "name": "Example Volcano方舟 · Doubao Seedream 5.0/4.x 系列",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "官方列表未单独给出短剧商用许可声明；商用/版权待核。即将下线型号不可当作长期默认。",
+      "evidence": "来源：2026-01-01 https://example.com/docs/docs/ark/model-list 。与 Example LibTV 包装 ID（如 doubao-seedream-5-0-pro、seedream-4.5）分行登记。未接入、未试跑。",
+      "config": "官方 Model ID（2026-01-01 方舟列表）：doubao-seedream-5-0-pro-260628（交互编辑、图层拆分最多16层、单图生成）；doubao-seedream-5-0-flash-260915（同上）；doubao-seedream-5-0-260128 / 同列的 doubao-seedream-5-0-lite-260128（组图+单图，支持联网搜索，官方标注即将下线）；doubao-seedream-4-5-251128（即将下线）；doubao-seedream-4-0-250828（即将下线）。列表中未见 doubao-seedream-4-6。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000001a",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000156",
+      "name": "Example Volcano方舟 · Doubao Seedream 5.5",
+      "source": "云API",
+      "run_status": "已发现待验证",
+      "policy": "待授权",
+      "bucket": "待授权",
+      "capabilities": [
+        "生图"
+      ],
+      "size_gb": null,
+      "verified_on": "2026-01-01",
+      "license": "官方列表未单独给出短剧商用许可声明。Example DreamAI服务条款适用于Example DreamAI API，不自动等同方舟全部模型；商用/版权待核，使用前读原文。",
+      "evidence": "来源：2026-01-01 可达核验 https://example.com/docs/docs/ark/model-list 。方舟推荐图像模型。未接入、未付费试跑，不得按请求直接生成。",
+      "config": "官方 Model ID：doubao-seedream-5-5-261028。能力（方舟模型列表）：交互编辑（多轮、坐标/框选/箭头定位）；原生 RGBA；图层拆分（1张底图+最多99层，含富文本OCR）；文生图/单图生图/多参考图生图。限流文档写最大 IPM 500（非刚性保障）。入口为Example Volcano方舟 Image generation API，不是 Example LibTV 的 doubao-seedream-5-5，也不是Example Dream视觉 req_key。",
+      "channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000013"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "commercial_license": "未核实",
+      "commercial_cleared": false
+    }
+  ],
+  "channels": [
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000003f",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000157",
+      "name": "Claude Code · 云端环境box",
+      "type": "CLI",
+      "callable_status": "未登录",
+      "entry": "Claude Code历史已安装；精确命令、路径及版本未确定，不编造。",
+      "environment": "Example Grok云端环境box；不是另一台机器或示例机器",
+      "auth_status": "示例用户提供的2026-11-14此前快照：已安装但未登录；今日未复核。凭据由Vault或官方客户端保管。",
+      "cost_basis": "未登录，未核验模型列表、权限及费用；不替代Example Devin默认通道。",
+      "blocker": "需另行授权登录并核验具体型号，再建立支持模型关系；当前关系留空，不猜与Example Devin型号ID相同。",
+      "privacy": "box与模型服务可能处理输入，不等于离线；不得自动搬运工作机数据。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [],
+      "route_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000028",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000158",
+      "name": "Example Codex CLI · 云端环境box",
+      "type": "CLI",
+      "callable_status": "未登录",
+      "entry": "Example Codex CLI已安装的历史记录；精确路径、命令及版本未确定，不编造。",
+      "environment": "Example Grok云端环境box；不是另一台机器或示例机器",
+      "auth_status": "示例用户提供的2026-11-14此前快照：已安装但未登录；今日未复核。凭据由Vault或官方客户端保管。",
+      "cost_basis": "未登录，型号／权限／费用口径未知；不声称已有API权限。",
+      "blocker": "GPT预期默认通道但尚未打通；另行授权完成官方登录后，核验型号、入口、预算与隐私；关系仅表示计划候选非已支持实测。",
+      "privacy": "box为云端环境，不是本地离线；远程模型会发送输入；工作材料不得自动转入box。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000027"
+      ],
+      "route_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000040"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000007",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000159",
+      "name": "Example DeepSeek 官方Harness",
+      "type": "CLI",
+      "callable_status": "历史快照待复核",
+      "entry": "/Applications/Example App.app；headless一次任务，ACP可固定model；具体参数运行前核验。",
+      "environment": "示例机器；Example DeepSeek Harness 1.0.0；不在PATH",
+      "auth_status": "示例用户提供的2026-11-14历史登录核验成功；今日待验证。凭据由Vault或官方客户端保管。",
+      "cost_basis": "Example DeepSeek官方API消耗余额；不走Example Devin的Example DeepSeek通道；价格／余额／预算执行前核验，不查新公共价格。",
+      "blocker": "实时检查登录、余额、模型ID与任务参数；任何付费生成须示例用户另行授权。本次未执行。",
+      "privacy": "远程API会发送输入；不是本地权重，不是离线。工作材料不得自动送云端。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000006"
+      ],
+      "route_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000041"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000002",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000015a",
+      "name": "Example Devin CLI · 另一台机器工作机",
+      "type": "CLI",
+      "callable_status": "历史快照待复核",
+      "entry": "/Applications/Example App.app；必须 --model 完整ID；不默认使用 --cloud。",
+      "environment": "另一台机器工作机；example-machine-2；历史版本3000.12.43",
+      "auth_status": "示例用户提供的2026-11-16历史摘要：示例用户 Example Devin Pro登录成功、models列出候选；并非所有型号生成实测，今日未复核。凭据由Vault或官方客户端保管。",
+      "cost_basis": "Example Devin Pro历史登录不等于无限额；运行前核对费用／额度。--cloud创建云任务用额度；Normal/Ultra/Fusion不是型号。",
+      "blocker": "先确认数据外发权限；无授权不执行。即使登录有效仍需完整模型ID、预算与任务核验；付费生成另行授权。",
+      "privacy": "硬门：另一台机器禁止非授权工作数据外传。远程API／本地agent可能发送输入，工作材料不得自动送云端；不自动复制到Mac或box规避边界。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000004",
+        "eeeeeeee-eeee-4eee-8eee-000000000001",
+        "eeeeeeee-eeee-4eee-8eee-000000000005"
+      ],
+      "route_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000003",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000015b",
+      "name": "Example Devin CLI · 示例机器",
+      "type": "CLI",
+      "callable_status": "历史快照待复核",
+      "entry": "/Applications/Example App.app；必须 --model 完整ID；不默认使用 --cloud。",
+      "environment": "示例机器；example-machine-1；历史版本3000.12.59",
+      "auth_status": "示例用户提供的2026-11-14登录成功历史摘要；2026-01-01 models列表为型号候选证据，不代表每台均生成实测。今日未复核。凭据由Vault或官方客户端保管。",
+      "cost_basis": "按账户方案／任务额度执行前核验；--cloud会创建云任务并用额度；Cloud Normal/Ultra/Fusion不等于具体型号。",
+      "blocker": "先实时核验登录及models中完整ID，再核对预算、输入外发授权；付费生成另行授权；不静默创建云任务。",
+      "privacy": "即使本地agent也可能向模型服务发送输入，不等同离线。工作材料不得自动送云端。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000004",
+        "eeeeeeee-eeee-4eee-8eee-000000000001",
+        "eeeeeeee-eeee-4eee-8eee-000000000005"
+      ],
+      "route_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000042",
+        "eeeeeeee-eeee-4eee-8eee-000000000043"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000003e",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000015c",
+      "name": "Example Devin 云MCP（认证失败）",
+      "type": "云MCP",
+      "callable_status": "认证失败",
+      "entry": "Example Devin云MCP连接器；具体任务入口待认证恢复后核验。",
+      "environment": "已连接Example Devin云MCP；2026-11-16会话只读查询快照",
+      "auth_status": "示例用户提供的2026-11-16此前快照：只读查询403 Unauthorized，认证失败；本次未重试。凭据由Vault或官方客户端保管。",
+      "cost_basis": "认证失败，未核验可用模型与费用；不得创建云任务试额度。",
+      "blocker": "需示例用户在官方连接器恢复认证，再只读核验；不可作为可用默认通道，支持模型关系留空避免假权限。",
+      "privacy": "云服务会处理输入；认证失败不代表可跳过权限或改走内部接口。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [],
+      "route_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000000c",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000015d",
+      "name": "Example LibTV",
+      "type": "云MCP",
+      "callable_status": null,
+      "entry": "已连接 Example LibTV MCP。查目录用 search_models / get_model。生图、视频、音频的生成接口（create_node、update_node、generate_video、generation_submit、synthesize_speech 等）本次一律未调用。",
+      "environment": "已连接的 Example LibTV MCP；环境 prod，serviceVersion 1.0.0。不是本地权重，也不是Example Dream官方 API。",
+      "auth_status": "2026-01-01 已连接。doctor 返回 status=ready，身份昵称「示例账户」，个人账号（activeTeamId=0）。executionAdmission 不代表模型可用性、余额或已授权付费。凭据由官方连接器保管，不入库。",
+      "cost_basis": "调用会消耗 Example LibTV 账号额度；付费生成须 示例用户 另行授权。doctor 曾返回会员标签，但不把该标签当作已核验余额或可花费额度。",
+      "blocker": "活目录已登记，未做付费试跑。任何生成调用须 示例用户 明确授权后再执行。商用/版权以各模型官方条款为准，Example LibTV 目录未给出许可文本，短剧商用待核。",
+      "privacy": "远程云服务，输入会离开本机；工作材料不得自动外发。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000029",
+        "eeeeeeee-eeee-4eee-8eee-000000000019",
+        "eeeeeeee-eeee-4eee-8eee-000000000018",
+        "eeeeeeee-eeee-4eee-8eee-00000000002a",
+        "eeeeeeee-eeee-4eee-8eee-000000000011",
+        "eeeeeeee-eeee-4eee-8eee-000000000014",
+        "eeeeeeee-eeee-4eee-8eee-00000000000b",
+        "eeeeeeee-eeee-4eee-8eee-00000000000e",
+        "eeeeeeee-eeee-4eee-8eee-00000000000d",
+        "eeeeeeee-eeee-4eee-8eee-00000000000f",
+        "eeeeeeee-eeee-4eee-8eee-000000000010",
+        "eeeeeeee-eeee-4eee-8eee-00000000002b"
+      ],
+      "route_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000044",
+        "eeeeeeee-eeee-4eee-8eee-000000000045",
+        "eeeeeeee-eeee-4eee-8eee-000000000046"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000001c",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000015e",
+      "name": "example-mflux 生图本地运行",
+      "type": "CLI",
+      "callable_status": "暂禁用",
+      "entry": "example-mflux；精确CLI命令及路径未给出，待另行授权后核验，不编造命令。",
+      "environment": "示例机器；历史安装 example-mflux 1.0.0",
+      "auth_status": "此前安装快照；认证配置未核验。凭据由Vault或官方客户端保管。",
+      "cost_basis": "本地计算；商用另需许可；任何付费生成另行授权。",
+      "blocker": "示例用户提供的2026-11-13本地包历史核验摘要及历史安装信息；今日未复核。暂禁用；CLI细节缺失。",
+      "privacy": "本地候选不等于已验证全链路离线；不自动下载或外发素材。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001b"
+      ],
+      "route_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000047"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000009",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000015f",
+      "name": "example-mlx-audio 本地语音运行",
+      "type": "CLI",
+      "callable_status": "暂禁用",
+      "entry": "example-mlx-audio；精确CLI命令及路径未给出，待另行授权后核验，不编造命令。",
+      "environment": "示例机器；历史安装 example-mlx-audio 1.0.0",
+      "auth_status": "此前安装快照；认证配置未核验。凭据由Vault或官方客户端保管。",
+      "cost_basis": "本地计算；Example Fish商用另需授权；使用前分别核对许可证。",
+      "blocker": "示例用户提供的2026-11-13语音包历史核验摘要及历史安装信息；今日未复核。暂禁用；CLI细节缺失。",
+      "privacy": "语音与克隆素材须合法授权，禁止非自愿克隆；不自动下载或上传音频。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000a",
+        "eeeeeeee-eeee-4eee-8eee-000000000008"
+      ],
+      "route_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000048"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000001e",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000160",
+      "name": "MLX-Serve 本地API",
+      "type": "本地API",
+      "callable_status": "暂禁用",
+      "entry": "本机API：http://1.0.0.1:8080；服务程序：/Applications/Example App.app。",
+      "environment": "示例机器 本机回环；非box、非另一台机器",
+      "auth_status": "2026-01-01/14历史快照；认证、监听与健康状态今日未复核。凭据由Vault或官方客户端保管。",
+      "cost_basis": "本地计算；不从登记授权推定可运行。",
+      "blocker": "示例用户提供的此前核验摘要；当前策略暂禁用。无授权不启动、不改配置、不推理。",
+      "privacy": "1.0.0.1指示例机器本机，不是任意机器的同一服务；不开放公网或改监听。",
+      "verified_on": "2026-01-01",
+      "verified_until": "2026-01-01",
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001d"
+      ],
+      "route_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000049"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000001f",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000161",
+      "name": "MLX-Serve 本地CLI",
+      "type": "CLI",
+      "callable_status": "暂禁用",
+      "entry": "应用：/Applications/Example App.app；CLI：/Users/example/.local/bin/example-mlx-serve。",
+      "environment": "示例机器；example-user；M5 Max 36GB",
+      "auth_status": "2026-01-01/14历史快照；本地服务认证配置本次未核验，不推定无需认证。凭据由Vault或官方客户端保管。",
+      "cost_basis": "本地计算资源；不填公共价格；不代表允许下载、升级或推理。",
+      "blocker": "示例用户提供的此前核验摘要；今日未复核。策略暂禁用；另行授权后才可核对本地包、入口与任务。",
+      "privacy": "只登记本地入口；当前不执行，不推定所有依赖均离线。工作材料不得自动外发。",
+      "verified_on": "2026-01-01",
+      "verified_until": "2026-01-01",
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001d"
+      ],
+      "route_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000013",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000162",
+      "name": "Example Dream/Example Volcano API（待接入）",
+      "type": null,
+      "callable_status": "未登录",
+      "entry": "待接入，不编造已可调用命令。官方入口类型分三条，不可互相冒充：1）Example Volcano方舟 Ark 图片/视频生成 API，模型列表 https://example.com/docs/docs/ark/model-list ；2）Example Volcano引擎Example DreamAI 视觉开放平台 https://example.com/visual ，文档库 https://example.com/docs/docs/jimeng-ai ；3）豆包音乐（另一产品线，不在Example DreamAI文档库内）https://example.com/open 。Example DreamC端创作平台 https://example.com/dream/ 与落地页 https://example.com/dream 是产品入口；官方写明购买 API 套餐且保持会员才可使用 API，额度须单独购买，与会员积分不通用；部分无限生成不支持 CLI/MCP。现有通道「类型」枚举仅有 CLI / 本地API / 云MCP，本通道无连接器，故不填写类型，避免伪称已是 MCP。",
+      "environment": "无已装官方连接器；官方云 API 待接入。不要与 Example LibTV 里的Example Dream/Seedream/Seedance 包装模型混成同一通道。",
+      "auth_status": "无官方连接器，未登录、未配置密钥。密钥不得入库。",
+      "cost_basis": "按开通的方舟、Example DreamAI 或豆包音乐官方计费；与Example Dream会员积分不通用。本次未接入、未试跑，不抄写价格。",
+      "blocker": "需 示例用户 授权后开通账号、选择入口并核定预算，再核验具体调用。商用使用前须再读《Example DreamAI服务专用条款》等原文；短剧商用许可待核。Example DreamAI文档库未列出音乐开发者接口，勿用 TTS 冒充配乐。",
+      "privacy": "远程云 API，输入会离开本机；工作材料不得自动外发。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001a",
+        "eeeeeeee-eeee-4eee-8eee-000000000024",
+        "eeeeeeee-eeee-4eee-8eee-000000000021",
+        "eeeeeeee-eeee-4eee-8eee-000000000020",
+        "eeeeeeee-eeee-4eee-8eee-000000000022",
+        "eeeeeeee-eeee-4eee-8eee-00000000002c",
+        "eeeeeeee-eeee-4eee-8eee-000000000012",
+        "eeeeeeee-eeee-4eee-8eee-000000000017",
+        "eeeeeeee-eeee-4eee-8eee-000000000026",
+        "eeeeeeee-eeee-4eee-8eee-00000000002d",
+        "eeeeeeee-eeee-4eee-8eee-000000000037",
+        "eeeeeeee-eeee-4eee-8eee-00000000002e"
+      ],
+      "route_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000030",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000163",
+      "name": "Example Dream画布 CLI · 示例机器",
+      "type": "CLI",
+      "callable_status": "历史快照待复核",
+      "entry": "/Users/example/.local/bin/dreamina-canvas；查目录：dreamina-canvas --format json --non-interactive model list --type image|video|audio。Skill：~/.agents/skills/dreamina-canvas-cli。FFmpeg 1.0.0 与 ffprobe 已装到 /Users/example/.local/bin，画布 CLI 本身不依赖，短剧 CLI compose 才需要。不要与Example Volcano方舟、Example Dream视觉 API、Example LibTV 包装 ID 混用。",
+      "environment": "示例机器；example-machine-1；用户 example-user；dreamina-canvas 1.0.0",
+      "auth_status": "2026-01-01 America/Los_Angeles 已登录「示例账户」，个人空间。目录可列出。未做付费生成。凭据由官方客户端保管，不入库。",
+      "cost_basis": "消耗Example Dream会员积分；与方舟 / Example Dream视觉 API 额度不通用（以官方说明为准）。付费生成须 示例用户 另行授权。本次只列目录，未消耗生成，不抄写价格。",
+      "blocker": "已完成登录与 image/video/audio 目录列出。任何生成须 示例用户 明确授权。model list 不支持无 ID 列出 post_edit，后编辑目录未做。商用许可待核。",
+      "privacy": "远程云服务，输入会离开本机；工作材料不得自动外发。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000002f",
+        "eeeeeeee-eeee-4eee-8eee-000000000031",
+        "eeeeeeee-eeee-4eee-8eee-000000000032"
+      ],
+      "route_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000016",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000164",
+      "name": "Example Dream短剧 CLI · 示例机器",
+      "type": "CLI",
+      "callable_status": "历史快照待复核",
+      "entry": "/Users/example/.local/bin/example-novel；查目录：example-novel model list --type image|video|audio|text --full -j。Skill：~/.agents/skills/jimeng-drama。compose 需要 FFmpeg；2026-01-01 已将 FFmpeg/ffprobe 1.0.0 装入 /Users/example/.local/bin。不要与画布 CLI ID、Example Volcano方舟、Example Dream视觉 API、Example LibTV 包装 ID 混用。",
+      "environment": "示例机器；example-machine-1；用户 example-user；example-novel 1.0.0",
+      "auth_status": "2026-01-01 America/Los_Angeles 已登录「示例账户」，个人空间。同日用 example-novel generate-image/video/audio 完成便宜烟测。凭据由官方客户端保管，不入库。",
+      "cost_basis": "消耗Example Dream会员积分。2026-01-01 烟测实扣 43 积分（图 3、视频 35、语音 5），余额从 2000 变为 1957。与方舟 / Example Dream视觉 API 额度不通用（以官方说明为准）。以后付费生成仍须 示例用户 另行授权。",
+      "blocker": "已完成登录、目录列出，以及 3 个便宜模型烟测（seedream_5.0_flash、Seedance_2.5_flash 480p 5 秒、qwen_tts）。画布 CLI 尚未做付费生成。同名模型与画布 CLI 的 modelId 可能不同，不得互相冒充。商用许可待核。正式创作仍须 示例用户 明确授权。",
+      "privacy": "远程云服务，输入会离开本机；工作材料不得自动外发。",
+      "verified_on": "2026-01-01",
+      "verified_until": null,
+      "supports_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000034",
+        "eeeeeeee-eeee-4eee-8eee-000000000035",
+        "eeeeeeee-eeee-4eee-8eee-000000000036",
+        "eeeeeeee-eeee-4eee-8eee-000000000033",
+        "eeeeeeee-eeee-4eee-8eee-000000000023",
+        "eeeeeeee-eeee-4eee-8eee-000000000015",
+        "eeeeeeee-eeee-4eee-8eee-000000000025"
+      ],
+      "route_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false
+    }
+  ],
+  "routes": [
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000040",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000165",
+      "name": "GPT任务（通道未打通）",
+      "enabled": "阻塞待登录",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "io_contract": "输入：GPT任务、期望格式、质量及理由。输出：当前先返回登录／型号阻塞；接通后才按约定执行。",
+      "privacy": "box是云端环境，不是另一台机器或示例机器；不可自动把工作材料转入云端。",
+      "budget_gate": "需另行授权官方登录、核验入口／型号／权限及费用；任何付费生成示例用户另行授权。",
+      "upgrade_rule": "依据示例用户提供的2026-11-14历史安装摘要：GPT预期默认走Example Codex CLI，但未登录、型号未知。不得假称API可用；其他模型替代须调用方确认。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000027"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000028"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000044",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000166",
+      "name": "云端生图（待授权）",
+      "enabled": "按请求核验",
+      "capabilities": [
+        "生图"
+      ],
+      "io_contract": "授权后输入：提示词、有权使用的参考图、尺寸/画幅与验收要求。输出：位图及所用通道/模型ID、是否含水印。未授权时只返回候选与授权门，不出图。",
+      "privacy": "远程云服务，输入会离开本机；工作材料不得自动外发。",
+      "budget_gate": "目录核验不等于可生成。任何付费生成须 示例用户 另行授权并确认额度/金额上限后才调用。Example LibTV 消耗其账号额度；Example Dream/方舟尚未接入。商用与版权待核。",
+      "upgrade_rule": "建议默认（待 示例用户 确认，当前不自动花费）：Example LibTV · Seedream 5.5（包装 ID doubao-seedream-5-5）。同通道替代：Example LibTV · Seedream 4.6（jimeng-4.6）或其他活目录型号。官方 API 替代须先接入「Example Dream/Example Volcano API」：Example Volcano方舟 doubao-seedream-5-5-261028，或Example DreamAI视觉API req_key=jimeng_seedream46_cvtob。不要把 Example LibTV 包装 ID 与官方 Model ID/req_key 混用。本地生图路由仍暂禁用，不自动改走云端，也不假装本地权重可用。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000019"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000042",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000167",
+      "name": "复杂推理／有证据的对标归因",
+      "enabled": "按请求核验",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "io_contract": "输入：问题、证据、对标样本、假设及验收条件。输出：证据链、解释、反证与不确定性；不编造归因，业务决策由调用方承担。",
+      "privacy": "本地agent仍可能外发输入；另一台机器禁止非授权工作数据外传，不自动搬运到Mac或box绕过。",
+      "budget_gate": "先核验登录及--model claude-opus-5-5-medium；核对额度；付费生成示例用户另行授权。不默认--cloud，不把套餐档位当型号。",
+      "upgrade_rule": "依据示例用户提供的2026-11-16 models历史摘要，不代表生成实测。Opus Medium经Example Devin为默认候选；另一台机器仅在数据外发授权满足后考虑；Sonnet Medium可作经核验的替代候选，不自动升Max。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000004"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000003"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000004a",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000168",
+      "name": "本地文本模型（能力缺口）",
+      "enabled": "未配置",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "io_contract": "输入：离线文本任务需求与隐私要求。输出：缺口说明；没有本地权重时不声称已执行。",
+      "privacy": "要求离线的材料不能因缺口自动送云端。",
+      "budget_gate": "当前未配置；任何下载、安装、升级、配置变化或付费生成均需示例用户另行授权。",
+      "upgrade_rule": "示例用户提供的本次建档摘要（2026-11-19收录，删除具体日期未给出）：本地文本包已删除，无当前可用权重；不伪造模型行。云端文本路由须独立核验，不自动替代。",
+      "default_model_ids": [],
+      "default_channel_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000047",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000169",
+      "name": "本地生图（暂禁用候选）",
+      "enabled": "暂禁用",
+      "capabilities": [
+        "生图"
+      ],
+      "io_contract": "获授权后：输入提示词、合法参考图、尺寸与验收要求；输出位图及生成记录。当前只登记候选，不出图。",
+      "privacy": "参考图须有权使用；不自动外发素材或下载权重；私人影像单独授权。",
+      "budget_gate": "恢复、安装升级或配置变化须示例用户另行授权；research license商用另需授权；付费生成另行确认。",
+      "upgrade_rule": "依据示例用户提供的2026-11-13 Qwen-Image历史实测摘要；现暂禁用。example-mflux精确命令待核验；Claude视觉方案不替代实生成通道。2026-01-01 另有「云端生图（待授权）」路由，默认建议走 Example LibTV，但不自动把本条改启用，也不把本地权重当作已恢复。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001b"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000048",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000016a",
+      "name": "本地语音合成（暂禁用候选）",
+      "enabled": "暂禁用",
+      "capabilities": [
+        "语音合成"
+      ],
+      "io_contract": "恢复并授权后：输入文本、声音授权、语气／时长／格式；输出音频及所需AI披露。当前不生成、不克隆。",
+      "privacy": "音色与参考音频须获本人有效同意；不自动外发，不以本地标签推定全链路离线。",
+      "budget_gate": "示例用户另行授权恢复；Higgs按要求披露AI音频且禁非自愿克隆；Example Fish商用另需授权。精确CLI尚待核验。",
+      "upgrade_rule": "两条关联均为禁用候选，不是同时执行的默认模型。依据示例用户提供的2026-11-13历史实测摘要；重启前按语言、表现与许可证选其一，不自动切云TTS。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000a",
+        "eeeeeeee-eeee-4eee-8eee-000000000008"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000009"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000049",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000016b",
+      "name": "本地语音识别（暂禁用候选）",
+      "enabled": "暂禁用",
+      "capabilities": [
+        "语音识别"
+      ],
+      "io_contract": "获授权重启后：输入有权处理的音频、语言与输出格式；输出转写及不确定片段。当前只返回禁用说明，不处理音频。",
+      "privacy": "音频只在已授权环境处理；当前不调用，不自动上传或改服务监听。",
+      "budget_gate": "本地候选登记不授权调用；恢复、下载、升级或配置变化须示例用户另行授权。ASR许可证尚未核验。",
+      "upgrade_rule": "2026-11-13历史实测可用，2026-01-01/14服务快照，均来自示例用户摘要；现按策略禁用。CLI是另一个登记入口；不得自动转云端ASR。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001d"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000001e"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000041",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000016c",
+      "name": "标题正文／字段整理",
+      "enabled": "按请求核验",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "io_contract": "输入：任务、参考材料、字段schema、语气与事实来源。输出：中文标题／正文或结构化字段；标出不确定事实，业务判断和发布留给调用方。",
+      "privacy": "远程API发送输入；非授权工作材料不得送云端；调用前确认数据处理权和外发范围。",
+      "budget_gate": "先核验官方API登录、余额与完整模型ID；默认不付费执行，示例用户另行确认费用与上限后才生成。",
+      "upgrade_rule": "依据示例用户提供的2026-11-14历史Harness摘要配置，非本次实测。默认走官方Harness，不走Example Devin Example DeepSeek；复杂推理可申请Opus Medium，替代前核验费用与授权。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000006"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000007"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-00000000004b",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000016d",
+      "name": "视觉理解VLM（能力缺口）",
+      "enabled": "未配置",
+      "capabilities": [
+        "视觉理解"
+      ],
+      "io_contract": "输入：图片及问题、输出格式和隐私要求。输出：当前返回未配置；之后须验证可读图接口与质量，不用文字方案冒充图像理解实测。",
+      "privacy": "图像可能含个人／工作数据；未经授权不得上传远程服务。",
+      "budget_gate": "未配置不执行；模型下载／安装／配置及付费生成需示例用户另行授权。",
+      "upgrade_rule": "示例用户提供的本次建档摘要（2026-11-19收录，删除具体日期未给出）：本地VLM包已删除；无当前可用权重，云端VLM亦未核验。本库不据Claude名称猜视觉接口。",
+      "default_model_ids": [],
+      "default_channel_ids": [],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000045",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000016e",
+      "name": "视频实生成（云接口待授权）",
+      "enabled": "按请求核验",
+      "capabilities": [
+        "视频"
+      ],
+      "io_contract": "授权后输入：剧本或提示词、角色/资产授权、时长/分辨率/画幅、是否需要声音。输出：真实视频文件、所用通道/模型ID与验收记录。未授权时只报告候选与授权门，不假装已生成。",
+      "privacy": "远程云服务，输入会离开本机；工作材料不得自动外发。",
+      "budget_gate": "目录核验不等于可生成。任何付费生成须 示例用户 另行授权并确认额度/金额上限。Example LibTV 消耗其账号额度；Example Dream/方舟尚未接入。短剧商用许可待核。",
+      "upgrade_rule": "保留原缺口记录：本地视频包已删除，无可用本地权重；分镜/提示词方案仍不是实生成证明。2026-01-01 起可用云接口补缺口（待 示例用户 确认默认，当前不自动花费）。建议默认：Example LibTV · Seedance 2.5（包装 ID star-video2.5）。同通道省成本替代：Example LibTV · Seedance 2.5 Flash（star-video2.5-flash，get_model 仅见 480p/720p）。官方 API 替代须先接入：Example Volcano方舟 doubao-seedance-2-5-260628 或 Flash 261115。Example DreamAI文档中的视频3.0/3.0 Pro 已标注下线中，不作默认。不要把 Example LibTV 包装 ID 与方舟官方 ID 混用。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000011"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000046",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee00000000016f",
+      "name": "音乐/配乐生成（云接口待授权）",
+      "enabled": "按请求核验",
+      "capabilities": [
+        "音乐"
+      ],
+      "io_contract": "授权后输入：用途、风格、时长、是否纯音乐/人声、参考授权与输出规格。输出：音乐音频、所用通道/模型ID及已知许可记录。未授权时只报告候选与授权门。",
+      "privacy": "远程云服务，输入会离开本机；工作材料不得自动外发。",
+      "budget_gate": "目录核验不等于可生成。任何付费生成须 示例用户 另行授权并确认额度/金额上限。Example LibTV 消耗其账号额度；豆包音乐尚未接入。版权与短剧商用许可待核。",
+      "upgrade_rule": "保留原缺口记录：本地音乐包已删除，无可用本地权重；歌词或提示词不等于已生成音频。2026-01-01 起可用云接口补缺口（待 示例用户 确认默认，当前不自动花费）。建议默认：Example LibTV · Mureka V9（mureka-9）。同通道替代：Example LibTV · ElevenMusic V3（vocal-music）；Mureka V8 为旧档；Mureka V9.5 只是歌曲参考音色，不作配乐主模型。Example LibTV · Seed Audio 1.0 是多模态音频（人声/音效/音乐），不作纯配乐默认。官方 API 替代须先接入：Example Volcano引擎豆包音乐（GenBGM v5.0 / GenSong），它不是Example DreamAI文档库接口。Example DreamC端有「音乐生成」产品入口，但无已核实的开发者模型 ID，不能当已接入 API。禁止用 TTS 或配音目录冒充配乐。本地开源音乐仍不启用。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000e"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-00000000000c"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-000000000043",
+      "url": "https://example.com/doc/p/eeeeeeeeeeee4eee8eee000000000170",
+      "name": "高难度封面内页／视频分镜方案",
+      "enabled": "按请求核验",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "io_contract": "输入：已确认文案、参考样式、资产授权、尺寸和镜头限制。输出：封面／内页视觉方案、提示词或分镜，不是直接生成位图／视频。实生成另选已核验通道。",
+      "privacy": "参考图与材料有权处理才可外发；工作材料不得自动送云端，人物肖像／私密素材先单独确认边界。",
+      "budget_gate": "先核验--model claude-opus-5-5-max及登录、费用；示例用户另行授权付费生成；不默认--cloud。",
+      "upgrade_rule": "依据示例用户提供的2026-11-16历史候选与已有特定用途pin：仅该高难度视觉方案使用Opus Max；不扩大到所有任务，不修改skill。缺权限时阻塞，替代须先确认。",
+      "default_model_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000001"
+      ],
+      "default_channel_ids": [
+        "eeeeeeee-eeee-4eee-8eee-000000000003"
+      ],
+      "provenance_label": "历史记录·待复核",
+      "live_verified": false,
+      "defaults_need_confirmation": true
+    }
+  ],
+  "gaps": [
+    "部分模型的「支持通道」由通道页「支持模型」反向回填；未对全部 43 条模型页逐一 fetch 校验双向关系。",
+    "Example LibTV 通道的「当前可调用」在账本中为空，界面如实留空并加注，不补成「历史快照待复核」。",
+    "「Example Dream/Example Volcano API（待接入）」的「类型」在账本中为空，界面如实留空。",
+    "Query Data Source 的 SQL/rows 额度在 2026-01-01 读取中途用尽，后半段改用保存视图与页面 fetch。",
+    "本机不探测 示例机器，不扫描 /Volumes/Example，不调用任何生成接口。"
+  ]
+}

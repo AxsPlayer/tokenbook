@@ -1,0 +1,362 @@
+{
+  "schema": "model-management-comparisons/v1",
+  "honesty": "只放有证据的历史记录。没有并排评测就不打分、不编排名；每条都要标清是哪种证据，不能把目录可见当成效果。",
+  "capabilities": [
+    {
+      "id": "image",
+      "name": "生图",
+      "status": "有单次烟测，无并排评测",
+      "notes": "尚无同一提示词下的并排对比。以下为各自历史记录，不能据此排名。",
+      "entries": [
+        {
+          "model": "Seedream 5.5（Example LibTV 包装）",
+          "channel": "Example LibTV",
+          "result": "历史实测可用",
+          "evidence": "此前已做烟测，本页不展示计费细节以外的新生成。",
+          "score": null,
+          "kind": "烟测"
+        },
+        {
+          "model": "Example Dream画布可列出生图模型",
+          "channel": "Example Dream画布 CLI",
+          "result": "目录可列出，未做付费生成对比",
+          "evidence": "2026-01-01 只列目录。",
+          "score": null,
+          "kind": "目录可见"
+        }
+      ],
+      "benchmarks": [
+        {
+          "model": "GPT Image 2.6 / 2.5 Sunburst",
+          "vendor": "Example GPT",
+          "tier": "榜首标杆 · 综合生图",
+          "owned": true,
+          "skill_id": "jimeng-novel-cli",
+          "access_via": "Example Dream短剧 CLI 目录可用（2.5 Sunburst）",
+          "pros": "Artificial Analysis 文生图榜首（Elo 1263），复杂多元素构图与文字排版准确率最高。",
+          "cons": "单张生成耗时较长、单价偏高。",
+          "best_for": "带精准文字的海报、信息图、复杂场景一次性出片",
+          "source": "Artificial Analysis Image Arena（2026-01-01）"
+        },
+        {
+          "model": "Seedream 5.5 / 5.0 Flash",
+          "vendor": "字节Example Dream",
+          "tier": "中文商业视觉主力",
+          "owned": true,
+          "skill_id": "dreamina-canvas-cli",
+          "access_via": "Example Dream画布/短剧 CLI / Example LibTV 云 MCP",
+          "pros": "中文提示词理解与亚洲人像审美极佳，Flash 版出图快，复用你现有Example Dream 2.7 万积分。",
+          "cons": "极复杂英文长排版偶尔不如 GPT Image 2.6。",
+          "best_for": "封面图、小红书/短视频分镜图、商业视觉批量出图",
+          "source": "本机已接入 + 社区实测口碑"
+        },
+        {
+          "model": "Nano Banana 2.1 / Kling Image 4.0",
+          "vendor": "Example Cloud / 可灵",
+          "tier": "外部热门标杆",
+          "owned": false,
+          "skill_id": null,
+          "access_via": "未接入（按需关注）",
+          "pros": "Artificial Analysis 前十梯队（Elo 1175–1180），写实光影与局部一致性口碑很好。",
+          "cons": "当前未接入本机直连工作流。",
+          "best_for": "需要多参考图强一致性编辑时备选",
+          "source": "Artificial Analysis Image Arena（2026-01-01）"
+        },
+        {
+          "model": "Qwen-Image 2.1 Q4",
+          "vendor": "阿里开源（本机 MLX）",
+          "tier": "离线零成本保底",
+          "owned": true,
+          "skill_id": "example-mlx",
+          "access_via": "本机 MLX（1.0.0.1:8080）",
+          "pros": "纯本地 Apple Silicon 离线运行，零费用、无审查与封号风险。",
+          "cons": "精细度不如云端旗舰，占用约 10GB 显存。",
+          "best_for": "隐私素材测试、离线批量打样",
+          "source": "本机 MLX 已部署验证"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "视频",
+      "status": "有样本，无系统对比",
+      "notes": "有一次授权后的 10 秒复刻样本，以及 Seedance 烟测记录。不是同一题的模型对打。",
+      "entries": [
+        {
+          "model": "Example LibTV「爆款拉片复刻」",
+          "channel": "Example LibTV Agent",
+          "result": "已交付 stylized 10 秒样本",
+          "evidence": "2026-01-01 授权复刻影视飓风《子弹时间再升级》约 10 秒。结果是风格化演绎，不是像素级复制；平台拒绝把原片作为生成输入。",
+          "score": null,
+          "kind": "单次样本"
+        },
+        {
+          "model": "Seedance 2.5 Flash（Example LibTV 包装）",
+          "channel": "Example LibTV",
+          "result": "历史实测可用",
+          "evidence": "此前有短时烟测记录。",
+          "score": null,
+          "kind": "烟测"
+        }
+      ],
+      "benchmarks": [
+        {
+          "model": "Dreamina Seedance 2.5 / Flash",
+          "vendor": "字节 Seed",
+          "tier": "榜首标杆 · 图生视频+有声",
+          "owned": true,
+          "skill_id": "example-libtv-mcp",
+          "access_via": "Example LibTV 云 MCP / Example Dream短剧 CLI",
+          "pros": "Artificial Analysis 图生视频+有声榜第一（Elo 1161），音画同步与运镜自然度极强。",
+          "cons": "高画质版积分消耗快，建议先用 Flash 抽卡再出精稿。",
+          "best_for": "短剧分镜动态化、商业口播/广告片段、图生有声视频",
+          "source": "Artificial Analysis Video Arena（2026-01-01）"
+        },
+        {
+          "model": "Wan 3.0（通义万相）",
+          "vendor": "阿里",
+          "tier": "榜首标杆 · 文生视频+有声",
+          "owned": false,
+          "skill_id": null,
+          "access_via": "未接入（值得关注）",
+          "pros": "Artificial Analysis 文生视频+有声榜第一（Elo 1175），物理运动连贯性突出。",
+          "cons": "当前工作台尚未接入直连 API/CLI。",
+          "best_for": "纯文本直接生成带声景的叙事镜头",
+          "source": "Artificial Analysis Video Arena（2026-01-01）"
+        },
+        {
+          "model": "Utopai X / HeyGen Video 1",
+          "vendor": "Utopai / HeyGen",
+          "tier": "细分场景标杆",
+          "owned": false,
+          "skill_id": null,
+          "access_via": "未接入（按需关注）",
+          "pros": "分别领跑无声图生视频（Elo 1148）与文生视频/数字人口播场景。",
+          "cons": "偏海外生态，价格较高。",
+          "best_for": "数字人营销口播或特定海外风格短片",
+          "source": "Artificial Analysis Video Arena（2026-01-01）"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "name": "文本大模型",
+      "status": "有路由建议，无效果评测",
+      "notes": "默认分工来自既有能力路由，不是盲测分数。",
+      "entries": [
+        {
+          "model": "Example DeepSeek V4.1 Flash（官方 Harness）",
+          "channel": "Example DeepSeek 官方 Harness",
+          "result": "草稿与调研默认建议",
+          "evidence": "路由：标题正文／字段整理。未做新的效果评测。",
+          "score": null,
+          "kind": "路由建议"
+        },
+        {
+          "model": "Claude Opus 5.5 Max",
+          "channel": "Example Devin",
+          "result": "终稿与高难度视觉方案默认建议",
+          "evidence": "路由：复杂推理／有证据的对标归因；高难度封面内页／视频分镜方案。未做新的效果评测。",
+          "score": null,
+          "kind": "路由建议"
+        },
+        {
+          "model": "GPT（未登录）",
+          "channel": "Example Codex CLI",
+          "result": "通道未打通",
+          "evidence": "未安装、未登录，无样本。",
+          "score": null,
+          "kind": "通道未打通"
+        }
+      ],
+      "benchmarks": [
+        {
+          "model": "Claude Opus 5.5 / Fable 5.2",
+          "vendor": "Anthropic",
+          "tier": "第一梯队 · 推理与代码",
+          "owned": true,
+          "skill_id": "devin-cli",
+          "access_via": "Example Devin CLI / Example Relay API",
+          "pros": "复杂代码重构、长上下文规划与终稿写作公认第一梯队；LLM Stats 综合榜前三。",
+          "cons": "速度偏慢、成本较高，不适合做低价值批量草稿。",
+          "best_for": "架构设计、复杂代码改动、深度研报终稿、高质量 Prompt/分镜方案",
+          "source": "LLM Stats / Artificial Analysis（2026-01-01）"
+        },
+        {
+          "model": "Example Gemini 4 Neon / Carbon",
+          "vendor": "Example Cloud",
+          "tier": "第一梯队 · 综合与多模态",
+          "owned": true,
+          "skill_id": "antigravity-cli",
+          "access_via": "Example Antigravity CLI / Cursor Agent",
+          "pros": "Arena 文本综合榜前列，超长上下文与多模态理解极强。",
+          "cons": "直连对代理出口地区敏感（需美/日/新节点）。",
+          "best_for": "超长文档综合分析、多模态资料整理、研究辅助",
+          "source": "Arena / LLM Stats（2026-01-01）"
+        },
+        {
+          "model": "GPT-6 Luna / GPT-6.2 Astra",
+          "vendor": "Example GPT",
+          "tier": "第一梯队 · 工程与逻辑",
+          "owned": true,
+          "skill_id": "codex-cli",
+          "access_via": "Example GPT Example Codex CLI / Example Router API",
+          "pros": "指令遵循与终端工程执行稳健，逻辑推理扎实。",
+          "cons": "Example Codex CLI 单轮首响偏慢（约 12s）。",
+          "best_for": "自动化代码修复、严密逻辑推导、结构化数据处理",
+          "source": "LLM Stats（2026-01-01）"
+        },
+        {
+          "model": "Example DeepSeek V4.1 Flash / Chat",
+          "vendor": "Example DeepSeek",
+          "tier": "主力性价比 · 国内直连",
+          "owned": true,
+          "skill_id": "deepseek-api",
+          "access_via": "Example DeepSeek 官方 API / Harness / Example Relay",
+          "pros": "国内直连极快（实测 <1s），中文语感自然，价格极低（Example Relay 甚至有免费池）。",
+          "cons": "极限复杂工程与多步 Agent 稳定性略逊于 Claude Opus 5.5。",
+          "best_for": "日常问答、信息提取、批量初稿、脚本自动化高频调用",
+          "source": "本机实测（959ms）+ 社区口碑"
+        }
+      ]
+    },
+    {
+      "id": "tts",
+      "name": "语音合成",
+      "status": "有单次样本，无并排评测",
+      "notes": "本地语音策略暂禁用。云端有历史样本，但不能据此排名。",
+      "entries": [
+        {
+          "model": "Example MiniMax Speech 2.8 Turbo（Example LibTV 包装）",
+          "channel": "Example LibTV",
+          "result": "有历史音频样本",
+          "evidence": "此前已做烟测。Example Dream画布目录虽列出同类条目，但执行路由未打通，不得并列写成已可生成。",
+          "score": null,
+          "kind": "单次样本"
+        }
+      ],
+      "benchmarks": [
+        {
+          "model": "Eleven v4 / v4 Turbo",
+          "vendor": "ElevenLabs",
+          "tier": "全球榜首 · 情感拟真",
+          "owned": false,
+          "skill_id": null,
+          "access_via": "未接入（外语配音备选）",
+          "pros": "Artificial Analysis Voice Arena 榜首（Elo 1345），英文及多语种情绪演绎最强。",
+          "cons": "费用高，中文性价比不如 Example Fish。",
+          "best_for": "出海英文视频、高情绪播客配音",
+          "source": "Artificial Analysis Voice Arena（2026-01-01）"
+        },
+        {
+          "model": "Example Fish S2.1 / Speech",
+          "vendor": "Example Fish",
+          "tier": "中文配音主力 · 已测通",
+          "owned": true,
+          "skill_id": "fish-audio-api",
+          "access_via": "Example Fish 直连 API（含免费 s2.1-pro-free）",
+          "pros": "中文自然度与音色克隆口碑极好；免费模型实测 1.87s 出音频，另有 7,359 月度积分。",
+          "cons": "付费高级音色需单独充值 API 余额。",
+          "best_for": "中文短视频配音、旁白解说、快速 TTS 脚本",
+          "source": "本机实测（1.87s）+ 社区口碑"
+        },
+        {
+          "model": "Seed Audio 1.0 / Qwen TTS",
+          "vendor": "字节 / 阿里",
+          "tier": "工作流内置配音",
+          "owned": true,
+          "skill_id": "example-libtv-mcp",
+          "access_via": "Example LibTV 云 MCP / Example Dream短剧 CLI",
+          "pros": "与视频/短剧画布一体化，省去导出拼接步骤。",
+          "cons": "独立脚本调用不如 Example Fish API 灵活。",
+          "best_for": "Example Dream/Example LibTV 一站式出片配音",
+          "source": "本机已接入"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "音乐",
+      "status": "有单次烟测，无并排评测",
+      "entries": [
+        {
+          "model": "Mureka V9（Example LibTV 包装）",
+          "channel": "Example LibTV",
+          "result": "历史实测可用",
+          "evidence": "此前已做烟测。无并排对比。",
+          "score": null,
+          "kind": "烟测"
+        }
+      ],
+      "benchmarks": [
+        {
+          "model": "ACE Music v1 / Suno v6",
+          "vendor": "ACE Studio / Suno",
+          "tier": "外部榜首标杆",
+          "owned": false,
+          "skill_id": null,
+          "access_via": "未接入（按需关注）",
+          "pros": "分别领跑 Artificial Analysis 有人声歌曲（Elo 1160）与纯音乐编曲（Elo 1148）。",
+          "cons": "当前未接入工作台直连。",
+          "best_for": "完整流行歌曲创作与高质感纯音乐配乐",
+          "source": "Artificial Analysis Music Arena（2026-01-01）"
+        },
+        {
+          "model": "Mureka V9 / V9.5 & ElevenMusic V3",
+          "vendor": "昆仑万维 / ElevenLabs",
+          "tier": "已接入配乐主力",
+          "owned": true,
+          "skill_id": "example-libtv-mcp",
+          "access_via": "Example LibTV 云 MCP（共用 2.5 万积分）",
+          "pros": "支持参考音色与视频节奏卡点配乐，直接在 Example LibTV 内与视频剪辑联动。",
+          "cons": "需通过 MCP 宿主客户端触发，无独立 REST Key。",
+          "best_for": "短视频 BGM、广告片卡点配乐",
+          "source": "本机已接入 + 历史烟测"
+        }
+      ]
+    },
+    {
+      "id": "asr",
+      "name": "语音识别",
+      "status": "暂无对比样本",
+      "notes": "本地识别策略暂禁用，也没有云端并排评测。",
+      "entries": [],
+      "benchmarks": [
+        {
+          "model": "Fun-Realtime-ASR",
+          "vendor": "阿里",
+          "tier": "外部实时转写标杆",
+          "owned": false,
+          "skill_id": null,
+          "access_via": "未接入（云端备选）",
+          "pros": "Artificial Analysis 语音识别榜首（WER 1.7%），中英混说与实时流式极准。",
+          "cons": "云端按量计费。",
+          "best_for": "超高精度实时会议字幕",
+          "source": "Artificial Analysis Speech Arena（2026-01-01）"
+        },
+        {
+          "model": "Qwen3-ASR-1.7B-8bit",
+          "vendor": "阿里开源（本机 MLX）",
+          "tier": "已接入 · 离线主力",
+          "owned": true,
+          "skill_id": "example-mlx",
+          "access_via": "本机 MLX（1.0.0.1:8080）",
+          "pros": "仅 2.2GB 轻量权重，纯本地离线零费用，中英文口语转写准确率高。",
+          "cons": "极嘈杂多人重叠场景不如云端超大模型。",
+          "best_for": "日常录音转写、视频字幕提取、隐私音频处理",
+          "source": "本机 MLX 实测在线（61ms）"
+        }
+      ]
+    }
+  ],
+  "kind_legend": {
+    "并排评测": "同题、同条件、多模型各出一份结果。目前一条都没有。",
+    "单次样本": "跑出过完整产出并留了档，但只有一个模型、没有对照。",
+    "烟测": "只验证通道能出结果，未留可比较的产出细节。",
+    "路由建议": "基于既有能力与成本的默认分工，不是实测结论。",
+    "目录可见": "只确认模型在列表里，没有付费生成过。",
+    "通道未打通": "没安装、没登录或 CLI 不可用，无任何样本。"
+  },
+  "benchmarks_updated_at": "2026-01-01",
+  "benchmarks_note": "外部标杆与对比短评整理自 Artificial Analysis、LLM Stats、Arena 榜单（2026-01-01）及社区实测口碑，仅作选型参考，与本地实测证据分开标注。"
+}

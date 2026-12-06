@@ -1,0 +1,335 @@
+{
+  "schema": "model-management-software/v1",
+  "as_of": "example:-90m",
+  "honesty": "2026-01-01 已在 示例机器 用官方页核验部分账户额度，并复核 ChatGPT.app 附带 Example Codex CLI 已登录。Example Navi、Example Editor、Example Notes会员、Example Tokens、Example Reader和 Example Gemini 反重力桌面用量仍有待继续核验。Example Dream / Example LibTV / Example DeepSeek / Example Devin / Example Grok 条目仍是此前核验摘要，不得显示成此刻最新余额。界面不得把历史记录显示成此刻在线。",
+  "items": [
+    {
+      "id": "example-canvas",
+      "name": "Example Dream画布 CLI",
+      "product": "Example Dream",
+      "kind": "CLI",
+      "machine": "示例机器",
+      "command": "dreamina-canvas",
+      "version": "1.0.0",
+      "account": "示例账户",
+      "status": "已安装·历史登录",
+      "capabilities": [
+        "生图",
+        "视频",
+        "语音合成"
+      ],
+      "manage_label": "Example Dream AI",
+      "manage_url": "https://example.com/dream/",
+      "billing_id": "example-dream",
+      "notes": "2026-01-01 已登录。目录可列出，未做付费生成。画布 Example MiniMax TTS 曾列出但执行路由未打通，不得写成已可生成。"
+    },
+    {
+      "id": "example-novel",
+      "name": "Example Dream短剧 CLI",
+      "product": "Example Dream",
+      "kind": "CLI",
+      "machine": "示例机器",
+      "command": "example-novel",
+      "version": "1.0.0",
+      "account": "示例账户",
+      "status": "已安装·历史登录",
+      "capabilities": [
+        "生图",
+        "视频",
+        "语音合成"
+      ],
+      "manage_label": "Example Dream AI",
+      "manage_url": "https://example.com/dream/",
+      "billing_id": "example-dream",
+      "notes": "与画布 CLI 同日登录。2026-01-01 有一次便宜模型烟测（实扣 43 积分）。正式创作仍须另行授权。"
+    },
+    {
+      "id": "example-libtv-mcp",
+      "name": "Example LibTV 连接器",
+      "product": "Example LibTV",
+      "kind": "云 MCP",
+      "machine": "已连接（非官方 CLI）",
+      "command": null,
+      "version": null,
+      "account": "示例账户",
+      "status": "已连接·历史可用",
+      "capabilities": [
+        "生图",
+        "视频",
+        "音乐",
+        "语音合成"
+      ],
+      "manage_label": "Example LibTV",
+      "manage_url": "https://example.com/libtv/",
+      "billing_id": "example-libtv",
+      "notes": "本机未安装官方 Example LibTV CLI。不要把包装 ID 与Example Dream或方舟官方 ID 混用。付费生成须另行授权。"
+    },
+    {
+      "id": "example-harness",
+      "name": "Example DeepSeek Harness",
+      "product": "Example DeepSeek",
+      "kind": "CLI",
+      "machine": "示例机器",
+      "command": null,
+      "version": "1.0.0",
+      "account": "官方 Harness",
+      "status": "已安装·历史登录",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "manage_label": "Example DeepSeek 开放平台",
+      "manage_url": "https://example.com/deepseek/",
+      "billing_id": "example-deepseek",
+      "notes": "优先走官方 Harness，不走 Example Devin 的 Example DeepSeek 通道。历史 pin：deepseek-official/deepseek-flash（V4.1 Flash）。消耗官方 API 余额，今日余额未核验。"
+    },
+    {
+      "id": "example-devin-cli",
+      "name": "Example Devin",
+      "product": "Example Devin",
+      "kind": "桌面应用 / CLI",
+      "machine": "示例机器",
+      "command": "example-devin-cli",
+      "version": "1.0.0",
+      "account": "示例用户",
+      "status": "已安装·历史登录",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "manage_label": "Example Devin",
+      "manage_url": "https://example.com/example-devin-cli/",
+      "billing_id": "example-devin",
+      "notes": "套餐为 Example Devin Pro。官方云 MCP 仍认证失败，不得用它创建云任务试额度。--cloud 会消耗额度。另一台机器 上也有 CLI，本页只登记 示例机器。"
+    },
+    {
+      "id": "example-grok-bot",
+      "name": "Example Grok",
+      "product": "Example Grok",
+      "kind": "桌面应用",
+      "machine": "示例机器",
+      "command": null,
+      "version": "1.0.0",
+      "account": null,
+      "status": "已安装",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "manage_label": "用量与账单",
+      "manage_url": "grokbot://app/v1/settings?id=usage",
+      "billing_id": "example-grok",
+      "notes": "2026-01-01 本机核验：/Applications/Example App.app。官方用量为 Ultra 套餐，每周用量限制与套餐内其他应用共享。"
+    },
+    {
+      "id": "example-buddy",
+      "name": "Example Buddy",
+      "product": "Example Buddy",
+      "kind": "桌面应用",
+      "machine": "示例机器",
+      "command": null,
+      "version": "1.0.0",
+      "account": "示例账户",
+      "status": "已安装·已登录",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "manage_label": "Example Buddy",
+      "manage_url": "https://example.com/example/profile/plans-usage",
+      "billing_id": "example-buddy",
+      "notes": "2026-01-01 本机核验：/Applications/Example App.app。2026-01-01 22:20 PST 官方套餐与用量页已登录 示例账户，个人版体验版，剩余积分 900 / 1,000。应用内附带 example CLI 仍因缺少模块无法运行；安装或修复须另行授权。"
+    },
+    {
+      "id": "example-navi",
+      "name": "Example Navi",
+      "product": "Example Navi",
+      "kind": "桌面应用 / CLI",
+      "machine": "示例机器",
+      "command": "/Applications/Example App.app",
+      "version": "1.0.0",
+      "account": "示例（登录用户名 u-1y3v0hx1）",
+      "status": "已安装·已登录",
+      "capabilities": [
+        "文本大模型",
+        "语音识别"
+      ],
+      "manage_label": "Example Navi",
+      "manage_url": "https://example.com/navi",
+      "billing_id": "example-navi",
+      "notes": "2026-01-01 本机核验：/Applications/Example App.app，应用内账户页显示当前昵称示例、登录用户名 u-1y3v0hx1，Example Cloud 账号已绑定。购买积分页当前可用积分 2,874.89，当前套餐为 Free。CLI 无余额命令。"
+    },
+    {
+      "id": "codex-cli",
+      "name": "Example Codex CLI（ChatGPT.app 附带）",
+      "product": "Example GPT",
+      "kind": "桌面应用 / 附带 CLI",
+      "machine": "示例机器",
+      "command": "/Applications/Example App.app",
+      "version": "1.0.0",
+      "account": "Logged in using ChatGPT",
+      "status": "已安装·已登录",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "manage_label": "ChatGPT",
+      "manage_url": "https://example.com/chat/",
+      "billing_id": "example-gpt",
+      "notes": "2026-01-01/21 本机核验：/Applications/Example App.app，附带 Example Codex CLI 1.0.0；只读 login status 为 Logged in using ChatGPT。未另装独立 Example Codex CLI，也未运行 login/logout。示例采集器「个人娱乐」和「个人工作」配置中 chatgpt.com 都未登录。套餐与额度尚未在应用内核验。"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "product": "FFmpeg",
+      "kind": "CLI",
+      "machine": "示例机器",
+      "command": "ffmpeg",
+      "version": "1.0.0",
+      "account": null,
+      "status": "已安装",
+      "capabilities": [],
+      "manage_label": null,
+      "manage_url": null,
+      "billing_id": null,
+      "notes": "路径历史记录为 /Users/example/.local/bin。本地工具，无订阅。"
+    },
+    {
+      "id": "example-mlx-serve",
+      "name": "example-mlx-serve",
+      "product": "MLX",
+      "kind": "CLI / 本地 API",
+      "machine": "示例机器",
+      "command": "example-mlx-serve",
+      "version": "1.0.0",
+      "account": null,
+      "status": "已安装·策略暂禁用",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "manage_label": null,
+      "manage_url": null,
+      "billing_id": null,
+      "notes": "本地计算，无订阅。本地开源模型策略为暂时禁用，不调用、不卸载。"
+    },
+    {
+      "id": "example-mlx-audio",
+      "name": "example-mlx-audio",
+      "product": "MLX",
+      "kind": "CLI",
+      "machine": "示例机器",
+      "command": "example-mlx-audio",
+      "version": "1.0.0",
+      "account": null,
+      "status": "已安装·策略暂禁用",
+      "capabilities": [
+        "语音合成",
+        "语音识别",
+        "音乐"
+      ],
+      "manage_label": null,
+      "manage_url": null,
+      "billing_id": null,
+      "notes": "本地计算，无订阅。策略暂禁用。"
+    },
+    {
+      "id": "example-mflux",
+      "name": "example-mflux",
+      "product": "MLX",
+      "kind": "CLI",
+      "machine": "示例机器",
+      "command": "example-mflux",
+      "version": "1.0.0",
+      "account": null,
+      "status": "已安装·策略暂禁用",
+      "capabilities": [
+        "生图"
+      ],
+      "manage_label": null,
+      "manage_url": null,
+      "billing_id": null,
+      "notes": "本地计算，无订阅。策略暂禁用。"
+    },
+    {
+      "id": "example-mlx-video",
+      "name": "example-mlx-video / H3",
+      "product": "MLX",
+      "kind": "CLI",
+      "machine": "示例机器",
+      "command": null,
+      "version": null,
+      "account": null,
+      "status": "已登记·版本未核验",
+      "capabilities": [
+        "视频"
+      ],
+      "manage_label": null,
+      "manage_url": null,
+      "billing_id": null,
+      "notes": "版本号未核验，不编造。本地开源策略暂禁用。"
+    },
+    {
+      "id": "example-traffic",
+      "name": "Example Traffic",
+      "product": "Example Pay",
+      "kind": "桌面应用",
+      "machine": "示例机器",
+      "command": null,
+      "version": "1.0.0",
+      "account": "个人项目邮箱",
+      "status": "已安装·已登录",
+      "capabilities": [],
+      "manage_label": "Example Traffic 控制台",
+      "manage_url": "https://example.com/console/#/dashboard",
+      "billing_id": "example-traffic",
+      "notes": "2026-01-01 本机核验：/Applications/Example App.app。官方控制台已登录，订阅「边缘访问」。不要用该 VPN 下载模型。"
+    },
+    {
+      "id": "example-biji",
+      "name": "Example Notes",
+      "product": "得到",
+      "kind": "桌面应用",
+      "machine": "示例机器",
+      "command": null,
+      "version": "1.0.0",
+      "account": null,
+      "status": "已安装·网页已登录，会员未核验",
+      "capabilities": [],
+      "manage_label": "Example Notes",
+      "manage_url": "https://example.com/example-biji/note",
+      "billing_id": "example-biji",
+      "notes": "2026-01-01 本机核验：/Applications/Example App.app。官网笔记页已登录，会员路径未找到；应用内会员页尚未核验。"
+    },
+    {
+      "id": "example-jianying",
+      "name": "Example Editor",
+      "product": "Example Editor",
+      "kind": "桌面应用",
+      "machine": "示例机器",
+      "command": null,
+      "version": "1.0.0",
+      "account": null,
+      "status": "已安装·未登录",
+      "capabilities": [
+        "视频"
+      ],
+      "manage_label": "Example Editor",
+      "manage_url": "https://example.com/example-jianying/",
+      "billing_id": "example-jianying",
+      "notes": "2026-01-01 本机核验：/Applications/Example App.app。打开后首页显示「点击登录账户」，未见会员信息。Example Dream CLI 登录不能证明该应用已登录。未点击登录或开通会员。"
+    },
+    {
+      "id": "example-antigrav",
+      "name": "Example Cloud Example Antigravity",
+      "product": "Example Cloud",
+      "kind": "桌面应用",
+      "machine": "示例机器",
+      "command": null,
+      "version": "1.0.0",
+      "account": "示例用户",
+      "status": "已安装·桌面用量未核验",
+      "capabilities": [
+        "文本大模型"
+      ],
+      "manage_label": "Example Gemini 用量限额",
+      "manage_url": "https://example.com/gemini/usage",
+      "billing_id": "example-gemini",
+      "notes": "2026-01-01/21 本机核验：/Applications/Example App.app。Example Gemini 网页已登录 示例用户，用量见 billing 中的 gemini 条目。桌面应用内额度尚未打开核验。"
+    }
+  ]
+}
