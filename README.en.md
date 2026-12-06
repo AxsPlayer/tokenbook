@@ -174,6 +174,48 @@ Six steps, any failure exits non-zero:
 - No cloud sync, and none is planned in the current design.
 - Before committing, make sure no ledger, account list or real payments slip in — they no longer live in the code tree.
 
+## 📦 Releasing
+
+This repo is the **development** repository. The public one is a separate history: each release is a single snapshot commit with no development commits behind it, so the public repo cannot accept external PRs — changes have to be carried back by hand. Releases go through `tools/publish.sh`:
+
+```bash
+bash tools/publish.sh 0.1.5                 # bump version → push dev → snapshot → push public → create release
+bash tools/publish.sh 0.1.5 --dry-run       # pre-flight checks only, writes and pushes nothing
+bash tools/publish.sh 0.1.5 --fresh-history # drop public history, start from a new root commit and force push
+```
+
+Two gates run in sequence, and either one aborts without pushing: sanitizing (`tools/sanitize_public.py`), then `tools/check.sh` — the same checks anyone gets after cloning. The snapshot has things removed, so the tests must still be green; otherwise the public CI goes red immediately.
+
+`--fresh-history` is only for "the last release leaked something": a new commit does not cover an old one, so you rebuild the root and force push to get the old commit out of the public repo. The cost is a fresh public history from that point on, tags included.
+
+### Private list
+
+Services you use locally but that should not appear in the public repo (say a relay that is only yours, or some traffic-plan dashboard) get stripped at release time: from the collection catalog, learned rules, parsing functions and the skills table, plus the tests that only cover those rules, with brand names in comments replaced by neutral wording. **The development repo keeps them as-is** — deleting them would mean cutting off the tools you actually use just to open-source the code.
+
+The list lives outside the repo; the script mentions no names itself, it only strips what the list says:
+
+`~/.config/tokenbook/private-services.json` (override the path with `TOKENBOOK_PRIVATE_SERVICES`)
+
+```json
+{
+  "denied_ids": ["example-relay", "example-relay-api"],
+  "denied_funcs": ["rule_example_relay"],
+  "denied_tokens": ["example-relay", "example-relay-api"],
+  "comment_replacements": [
+    ["ExampleRelay 掉登录", "中转站掉登录"]
+  ]
+}
+```
+
+| Field | Purpose |
+|---|---|
+| `denied_ids` | Entries in the catalog and skills table to delete wholesale, matched by id / url |
+| `denied_funcs` | Dedicated parsing functions in `collector/rules.py`, removed together with their mapping line |
+| `denied_tokens` | Strings scanned across the whole tree (case-insensitive); one leftover aborts the release |
+| `comment_replacements` | Names used as examples in comments, replaced with neutral wording |
+
+Write `{}` if you have nothing to strip. A missing list aborts the release: better to ship nothing than to ship what should not be public.
+
 ## 📁 Layout
 
 ```text
@@ -185,6 +227,8 @@ tools/
   init_ledger.py      Ledger skeleton
   schedule_meta.py    Project and job names for the jobs page (local config)
   check.sh            Full check
+  publish.sh          Release to the public repo (snapshot + sanitize + check gate)
+  sanitize_public.py  Strip entries listed in the local private list, then self-check
   healthcheck.py      Daily health check
   build_canonical.py  Derived model table
   validate_data.py    Ledger validation

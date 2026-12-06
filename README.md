@@ -182,6 +182,48 @@ bash tools/check.sh   # 需要 Node 20+（只用 node 命令，不装 npm 包）
 - 没有云同步，目前的设计里也不打算做。
 - 提交前请确认没有把账本、账户清单、月费实付带进 commit——它们现在都不在代码目录里。
 
+## 📦 发布
+
+这个仓库是**开发库**。对外那个是另一条历史：每次发布只有一个快照提交，不带开发过程中的提交，所以公开库接不了外部 PR，改动只能手工搬回来。发布用 `tools/publish.sh`：
+
+```bash
+bash tools/publish.sh 0.1.5                 # 改版本号 → 推开发库 → 打快照 → 推公开库 → 建 release
+bash tools/publish.sh 0.1.5 --dry-run       # 只做前置检查，不写不推
+bash tools/publish.sh 0.1.5 --fresh-history # 丢掉公开库旧历史，重开一个根提交再强推
+```
+
+流程里有两道闸门，任一不过就中止，且不会推送：先脱敏（`tools/sanitize_public.py`），再用 `tools/check.sh` 跑一遍「别人 clone 下来能跑的那套检查」。快照里删过东西，测试也得跟着是绿的，否则公开库的 CI 当场变红。
+
+`--fresh-history` 只用在「上一版漏了不该公开的东西」：新提交盖不住旧提交，得重建根提交强推，旧 commit 才会从公开库消失。代价是公开历史从这里重新开始，tag 要跟着重打。
+
+### 私有清单
+
+本机在用、但不该出现在公开仓库的服务条目（比如只属于你自己的中转站、某个流量套餐面板），发布时会被摘掉：从采集目录、自学规则、解析函数、技能条目里一并删除，连带删掉只测这些规则的用例，注释里举例提到的名字换成中性说法。**开发库原样保留**——否则等于为了开源阉掉自己在用的工具。
+
+清单放在仓库外，脚本自己不提名字，只负责按清单删：
+
+`~/.config/tokenbook/private-services.json`（可用环境变量 `TOKENBOOK_PRIVATE_SERVICES` 指到别处）
+
+```json
+{
+  "denied_ids": ["example-relay", "example-relay-api"],
+  "denied_funcs": ["rule_example_relay"],
+  "denied_tokens": ["example-relay", "example-relay-api"],
+  "comment_replacements": [
+    ["ExampleRelay 掉登录", "中转站掉登录"]
+  ]
+}
+```
+
+| 字段 | 作用 |
+|---|---|
+| `denied_ids` | 采集目录与技能表里按 id / url 匹配、要整条删掉的条目 |
+| `denied_funcs` | `collector/rules.py` 里的专用解析函数名，连同映射行一起删 |
+| `denied_tokens` | 全树扫描的字符串（大小写不敏感），删完还残留一个就中止发布 |
+| `comment_replacements` | 注释里举例用的名字，替换成中性说法 |
+
+没有要摘的东西就写 `{}`。清单缺失时脚本直接中止——宁可发不出去，也不要带着不该公开的条目发出去。
+
 ## 📁 目录结构
 
 ```text
@@ -193,6 +235,8 @@ tools/
   init_ledger.py      账本骨架
   schedule_meta.py    任务页的项目名 / 任务名（本机配置，仓库里不留）
   check.sh            全量校验
+  publish.sh          发布到公开库（快照 + 脱敏 + 校验闸门）
+  sanitize_public.py  发布时按本机私有清单摘条目，附自检
   healthcheck.py      每日体检
   build_canonical.py  派生展示型号表
   validate_data.py    账本校验
